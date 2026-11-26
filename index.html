@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>index.html</title>
+</head>
+<body>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;es&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>  &lt;meta charset=&quot;UTF-8&quot; /&gt;</p>
+<p>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover&quot; /&gt;</p>
+<p>  &lt;title&gt;CryptoMiner Tap &amp;amp; Crash — Rocket Dash&lt;/title&gt;</p>
+<p>  &lt;!-- Script Oficial de Telegram Web App --&gt;</p>
+<p>  &lt;script src=&quot;https://telegram.org/js/telegram-web-app.js&quot;&gt;&lt;/script&gt;</p>
+<p>  &lt;style&gt;</p>
+<p>    :root {</p>
+<p>      --bg-dark: #070b14;</p>
+<p>      --bg-card: #101726;</p>
+<p>      --bg-card-2: #162036;</p>
+<p>      --border-neon: rgba(0, 240, 255, 0.22);</p>
+<p>      --cyan: #00f0ff;</p>
+<p>      --purple: #9d4edd;</p>
+<p>      --green: #00e676;</p>
+<p>      --gold: #ffd166;</p>
+<p>      --red: #ff3b5c;</p>
+<p>      --text-main: #f1f5f9;</p>
+<p>      --text-muted: #94a3b8;</p>
+<p>      --radius: 16px;</p>
+<p>      --nav-height: 68px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    * {</p>
+<p>      box-sizing: border-box;</p>
+<p>      margin: 0;</p>
+<p>      padding: 0;</p>
+<p>      -webkit-tap-highlight-color: transparent;</p>
+<p>      user-select: none;</p>
+<p>    }</p>
+<p><br></p>
+<p>    html, body {</p>
+<p>      width: 100%;</p>
+<p>      max-width: 100vw;</p>
+<p>      overflow-x: hidden;</p>
+<p>      background-color: var(--bg-dark);</p>
+<p>      background-image:</p>
+<p>        radial-gradient(circle at 15% 10%, rgba(157, 78, 221, 0.14), transparent 40%),</p>
+<p>        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.12), transparent 40%);</p>
+<p>      color: var(--text-main);</p>
+<p>      font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Inter, sans-serif;</p>
+<p>      min-height: 100vh;</p>
+<p>      touch-action: manipulation;</p>
+<p>    }</p>
+<p><br></p>
+<p>    input, select, textarea {</p>
+<p>      user-select: text;</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Layout General */</p>
+<p>    .app-shell {</p>
+<p>      max-width: 480px;</p>
+<p>      margin: 0 auto;</p>
+<p>      min-height: 100vh;</p>
+<p>      display: flex;</p>
+<p>      flex-direction: column;</p>
+<p>      padding-bottom: calc(var(--nav-height) + 18px);</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Header Superior */</p>
+<p>    .top-header {</p>
+<p>      position: sticky;</p>
+<p>      top: 0;</p>
+<p>      z-index: 40;</p>
+<p>      background: rgba(7, 11, 20, 0.88);</p>
+<p>      backdrop-filter: blur(14px);</p>
+<p>      border-bottom: 1px solid rgba(255, 255, 255, 0.08);</p>
+<p>      padding: 12px 16px;</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: space-between;</p>
+<p>      gap: 10px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .user-info {</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      gap: 10px;</p>
+<p>      min-width: 0;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .avatar {</p>
+<p>      width: 38px;</p>
+<p>      height: 38px;</p>
+<p>      border-radius: 12px;</p>
+<p>      background: linear-gradient(135deg, var(--cyan), var(--purple));</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      font-weight: 800;</p>
+<p>      font-size: 1rem;</p>
+<p>      color: #070b14;</p>
+<p>      flex-shrink: 0;</p>
+<p>      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .user-meta {</p>
+<p>      min-width: 0;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .user-name {</p>
+<p>      font-size: 0.92rem;</p>
+<p>      font-weight: 700;</p>
+<p>      white-space: nowrap;</p>
+<p>      overflow: hidden;</p>
+<p>      text-overflow: ellipsis;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .user-id {</p>
+<p>      font-size: 0.72rem;</p>
+<p>      color: var(--text-muted);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .header-right {</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      gap: 8px;</p>
+<p>      flex-shrink: 0;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .sound-btn {</p>
+<p>      width: 34px;</p>
+<p>      height: 34px;</p>
+<p>      border-radius: 10px;</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.12);</p>
+<p>      background: var(--bg-card);</p>
+<p>      color: var(--text-main);</p>
+<p>      font-size: 1rem;</p>
+<p>      cursor: pointer;</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .balance-pill {</p>
+<p>      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(157, 78, 221, 0.14));</p>
+<p>      border: 1px solid var(--border-neon);</p>
+<p>      border-radius: 12px;</p>
+<p>      padding: 6px 11px;</p>
+<p>      text-align: right;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .balance-coins {</p>
+<p>      font-size: 0.9rem;</p>
+<p>      font-weight: 800;</p>
+<p>      color: var(--gold);</p>
+<p>      line-height: 1.1;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .balance-usdt {</p>
+<p>      font-size: 0.7rem;</p>
+<p>      color: var(--cyan);</p>
+<p>      font-weight: 600;</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Secciones / Tabs */</p>
+<p>    .main-content {</p>
+<p>      padding: 14px 16px;</p>
+<p>      flex: 1;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tab-view {</p>
+<p>      display: none;</p>
+<p>      animation: fadeIn 0.22s ease;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tab-view.active {</p>
+<p>      display: block;</p>
+<p>    }</p>
+<p><br></p>
+<p>    @keyframes fadeIn {</p>
+<p>      from { opacity: 0; transform: translateY(6px); }</p>
+<p>      to { opacity: 1; transform: translateY(0); }</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Tarjetas y Utilidades */</p>
+<p>    .card {</p>
+<p>      background: var(--bg-card);</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.08);</p>
+<p>      border-radius: var(--radius);</p>
+<p>      padding: 14px;</p>
+<p>      margin-bottom: 14px;</p>
+<p>      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .card-neon {</p>
+<p>      border-color: var(--border-neon);</p>
+<p>      background: linear-gradient(180deg, rgba(16, 23, 38, 0.98), rgba(11, 17, 30, 0.98));</p>
+<p>    }</p>
+<p><br></p>
+<p>    .section-title {</p>
+<p>      font-size: 0.95rem;</p>
+<p>      font-weight: 700;</p>
+<p>      margin-bottom: 10px;</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: space-between;</p>
+<p>      gap: 8px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .badge {</p>
+<p>      font-size: 0.7rem;</p>
+<p>      font-weight: 700;</p>
+<p>      padding: 3px 8px;</p>
+<p>      border-radius: 999px;</p>
+<p>      background: rgba(0, 240, 255, 0.14);</p>
+<p>      color: var(--cyan);</p>
+<p>      border: 1px solid rgba(0, 240, 255, 0.25);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .badge-gold {</p>
+<p>      background: rgba(255, 209, 102, 0.14);</p>
+<p>      color: var(--gold);</p>
+<p>      border-color: rgba(255, 209, 102, 0.28);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .badge-green {</p>
+<p>      background: rgba(0, 230, 118, 0.14);</p>
+<p>      color: var(--green);</p>
+<p>      border-color: rgba(0, 230, 118, 0.28);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .badge-red {</p>
+<p>      background: rgba(255, 59, 92, 0.15);</p>
+<p>      color: var(--red);</p>
+<p>      border-color: rgba(255, 59, 92, 0.3);</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Botones */</p>
+<p>    .btn {</p>
+<p>      width: 100%;</p>
+<p>      border: none;</p>
+<p>      border-radius: 13px;</p>
+<p>      padding: 13px 16px;</p>
+<p>      font-size: 0.92rem;</p>
+<p>      font-weight: 700;</p>
+<p>      cursor: pointer;</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      gap: 8px;</p>
+<p>      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn:active:not(:disabled) {</p>
+<p>      transform: scale(0.97);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn:disabled {</p>
+<p>      opacity: 0.48;</p>
+<p>      cursor: not-allowed;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-primary {</p>
+<p>      background: linear-gradient(135deg, var(--cyan), #00b4d8);</p>
+<p>      color: #06101b;</p>
+<p>      box-shadow: 0 6px 18px rgba(0, 240, 255, 0.28);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-purple {</p>
+<p>      background: linear-gradient(135deg, #b5179e, var(--purple));</p>
+<p>      color: #fff;</p>
+<p>      box-shadow: 0 6px 18px rgba(157, 78, 221, 0.3);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-green {</p>
+<p>      background: linear-gradient(135deg, var(--green), #00b25a);</p>
+<p>      color: #051b0e;</p>
+<p>      box-shadow: 0 6px 18px rgba(0, 230, 118, 0.3);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-gold {</p>
+<p>      background: linear-gradient(135deg, var(--gold), #f4a261);</p>
+<p>      color: #1f1404;</p>
+<p>      box-shadow: 0 6px 18px rgba(255, 209, 102, 0.26);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-outline {</p>
+<p>      background: rgba(255, 255, 255, 0.05);</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.14);</p>
+<p>      color: var(--text-main);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .btn-sm {</p>
+<p>      padding: 8px 12px;</p>
+<p>      font-size: 0.8rem;</p>
+<p>      border-radius: 10px;</p>
+<p>      width: auto;</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* MODO 1: TAP &amp; ENERGÍA */</p>
+<p>    .tap-stats-grid {</p>
+<p>      display: grid;</p>
+<p>      grid-template-columns: 1fr 1fr;</p>
+<p>      gap: 10px;</p>
+<p>      margin-bottom: 14px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .mini-stat {</p>
+<p>      background: var(--bg-card-2);</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.06);</p>
+<p>      border-radius: 12px;</p>
+<p>      padding: 10px 12px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .mini-stat-label {</p>
+<p>      font-size: 0.72rem;</p>
+<p>      color: var(--text-muted);</p>
+<p>      margin-bottom: 3px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .mini-stat-value {</p>
+<p>      font-size: 0.95rem;</p>
+<p>      font-weight: 800;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tap-arena {</p>
+<p>      position: relative;</p>
+<p>      display: flex;</p>
+<p>      flex-direction: column;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      padding: 18px 0 22px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tap-coin-btn {</p>
+<p>      position: relative;</p>
+<p>      width: 196px;</p>
+<p>      height: 196px;</p>
+<p>      border-radius: 50%;</p>
+<p>      border: 4px solid rgba(0, 240, 255, 0.55);</p>
+<p>      background: radial-gradient(circle at 32% 30%, #ffd166 0%, #f59e0b 45%, #b45309 100%);</p>
+<p>      box-shadow:</p>
+<p>        0 0 38px rgba(0, 240, 255, 0.25),</p>
+<p>        0 0 60px rgba(245, 158, 11, 0.3),</p>
+<p>        inset 0 8px 18px rgba(255, 255, 255, 0.45),</p>
+<p>        inset 0 -10px 20px rgba(0, 0, 0, 0.45);</p>
+<p>      cursor: pointer;</p>
+<p>      display: flex;</p>
+<p>      flex-direction: column;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      transition: transform 0.07s ease;</p>
+<p>      outline: none;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tap-coin-btn:active,</p>
+<p>    .tap-coin-btn.pressed {</p>
+<p>      transform: scale(0.93);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tap-coin-icon {</p>
+<p>      font-size: 3.4rem;</p>
+<p>      line-height: 1;</p>
+<p>      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tap-coin-label {</p>
+<p>      margin-top: 6px;</p>
+<p>      font-size: 0.95rem;</p>
+<p>      font-weight: 900;</p>
+<p>      letter-spacing: 1px;</p>
+<p>      color: #2b1803;</p>
+<p>      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .floating-particle {</p>
+<p>      position: fixed;</p>
+<p>      pointer-events: none;</p>
+<p>      font-weight: 900;</p>
+<p>      font-size: 1.15rem;</p>
+<p>      color: var(--gold);</p>
+<p>      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);</p>
+<p>      z-index: 999;</p>
+<p>      animation: floatUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;</p>
+<p>    }</p>
+<p><br></p>
+<p>    @keyframes floatUp {</p>
+<p>      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }</p>
+<p>      100% { opacity: 0; transform: translate(-50%, -78px) scale(1.22); }</p>
+<p>    }</p>
+<p><br></p>
+<p>    .progress-wrap {</p>
+<p>      margin-top: 6px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .progress-header {</p>
+<p>      display: flex;</p>
+<p>      justify-content: space-between;</p>
+<p>      font-size: 0.78rem;</p>
+<p>      font-weight: 600;</p>
+<p>      margin-bottom: 6px;</p>
+<p>      color: var(--text-muted);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .progress-bar-bg {</p>
+<p>      width: 100%;</p>
+<p>      height: 12px;</p>
+<p>      background: rgba(255, 255, 255, 0.08);</p>
+<p>      border-radius: 999px;</p>
+<p>      overflow: hidden;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .progress-bar-fill {</p>
+<p>      height: 100%;</p>
+<p>      width: 100%;</p>
+<p>      border-radius: 999px;</p>
+<p>      background: linear-gradient(90deg, var(--cyan), var(--green));</p>
+<p>      transition: width 0.22s ease;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .bonus-grid {</p>
+<p>      display: grid;</p>
+<p>      grid-template-columns: 1fr 1fr;</p>
+<p>      gap: 10px;</p>
+<p>      margin-top: 12px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* MODO 2: COHETE CRASH */</p>
+<p>    .history-strip {</p>
+<p>      display: flex;</p>
+<p>      gap: 6px;</p>
+<p>      overflow-x: auto;</p>
+<p>      padding-bottom: 6px;</p>
+<p>      margin-bottom: 10px;</p>
+<p>      scrollbar-width: none;</p>
+<p>    }</p>
+<p>    .history-strip::-webkit-scrollbar { display: none; }</p>
+<p><br></p>
+<p>    .crash-pill {</p>
+<p>      padding: 4px 9px;</p>
+<p>      border-radius: 8px;</p>
+<p>      font-size: 0.75rem;</p>
+<p>      font-weight: 800;</p>
+<p>      flex-shrink: 0;</p>
+<p>      border: 1px solid transparent;</p>
+<p>    }</p>
+<p>    .crash-pill.low {</p>
+<p>      background: rgba(255, 59, 92, 0.16);</p>
+<p>      color: var(--red);</p>
+<p>      border-color: rgba(255, 59, 92, 0.35);</p>
+<p>    }</p>
+<p>    .crash-pill.mid {</p>
+<p>      background: rgba(0, 230, 118, 0.16);</p>
+<p>      color: var(--green);</p>
+<p>      border-color: rgba(0, 230, 118, 0.35);</p>
+<p>    }</p>
+<p>    .crash-pill.high {</p>
+<p>      background: rgba(255, 209, 102, 0.18);</p>
+<p>      color: var(--gold);</p>
+<p>      border-color: rgba(255, 209, 102, 0.42);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .canvas-box {</p>
+<p>      position: relative;</p>
+<p>      width: 100%;</p>
+<p>      height: 225px;</p>
+<p>      border-radius: 14px;</p>
+<p>      overflow: hidden;</p>
+<p>      background: radial-gradient(circle at 50% 80%, #16233b, #070b14);</p>
+<p>      border: 1px solid rgba(0, 240, 255, 0.22);</p>
+<p>      margin-bottom: 12px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    #rocketCanvas {</p>
+<p>      width: 100%;</p>
+<p>      height: 100%;</p>
+<p>      display: block;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .multiplier-overlay {</p>
+<p>      position: absolute;</p>
+<p>      top: 16px;</p>
+<p>      left: 16px;</p>
+<p>      pointer-events: none;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .multiplier-value {</p>
+<p>      font-size: 2.3rem;</p>
+<p>      font-weight: 900;</p>
+<p>      letter-spacing: -0.5px;</p>
+<p>      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .multiplier-status {</p>
+<p>      font-size: 0.78rem;</p>
+<p>      font-weight: 700;</p>
+<p>      color: var(--text-muted);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .bet-controls-row {</p>
+<p>      display: flex;</p>
+<p>      gap: 8px;</p>
+<p>      margin-bottom: 10px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .input-field {</p>
+<p>      width: 100%;</p>
+<p>      background: rgba(255, 255, 255, 0.06);</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.14);</p>
+<p>      border-radius: 11px;</p>
+<p>      padding: 11px 12px;</p>
+<p>      color: var(--text-main);</p>
+<p>      font-size: 0.92rem;</p>
+<p>      font-weight: 600;</p>
+<p>      outline: none;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .input-field:focus {</p>
+<p>      border-color: var(--cyan);</p>
+<p>      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .quick-bets {</p>
+<p>      display: grid;</p>
+<p>      grid-template-columns: repeat(4, 1fr);</p>
+<p>      gap: 6px;</p>
+<p>      margin-bottom: 12px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .chip-btn {</p>
+<p>      background: var(--bg-card-2);</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p>      color: var(--text-main);</p>
+<p>      padding: 8px 4px;</p>
+<p>      border-radius: 9px;</p>
+<p>      font-size: 0.78rem;</p>
+<p>      font-weight: 700;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .chip-btn:active { transform: scale(0.95); }</p>
+<p><br></p>
+<p>    /* BILLETERA &amp; FORMULARIOS */</p>
+<p>    .sub-tabs {</p>
+<p>      display: grid;</p>
+<p>      grid-template-columns: 1fr 1fr;</p>
+<p>      gap: 8px;</p>
+<p>      margin-bottom: 14px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .sub-tab-btn {</p>
+<p>      padding: 10px;</p>
+<p>      border-radius: 11px;</p>
+<p>      border: 1px solid rgba(255, 255, 255, 0.1);</p>
+<p>      background: var(--bg-card-2);</p>
+<p>      color: var(--text-muted);</p>
+<p>      font-weight: 700;</p>
+<p>      font-size: 0.86rem;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .sub-tab-btn.active {</p>
+<p>      background: rgba(0, 240, 255, 0.15);</p>
+<p>      border-color: var(--cyan);</p>
+<p>      color: var(--cyan);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .copy-box {</p>
+<p>      display: flex;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: space-between;</p>
+<p>      gap: 8px;</p>
+<p>      background: rgba(0, 0, 0, 0.35);</p>
+<p>      border: 1px dashed rgba(0, 240, 255, 0.35);</p>
+<p>      border-radius: 11px;</p>
+<p>      padding: 10px 12px;</p>
+<p>      margin-bottom: 10px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .copy-text {</p>
+<p>      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;</p>
+<p>      font-size: 0.78rem;</p>
+<p>      color: var(--cyan);</p>
+<p>      word-break: break-all;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .form-group {</p>
+<p>      margin-bottom: 11px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .form-label {</p>
+<p>      display: block;</p>
+<p>      font-size: 0.78rem;</p>
+<p>      color: var(--text-muted);</p>
+<p>      margin-bottom: 5px;</p>
+<p>      font-weight: 600;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tx-item {</p>
+<p>      display: flex;</p>
+<p>      justify-content: space-between;</p>
+<p>      align-items: center;</p>
+<p>      padding: 10px 0;</p>
+<p>      border-bottom: 1px solid rgba(255, 255, 255, 0.06);</p>
+<p>      gap: 8px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .tx-item:last-child { border-bottom: none; }</p>
+<p><br></p>
+<p>    .tx-title { font-size: 0.85rem; font-weight: 700; }</p>
+<p>    .tx-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; word-break: break-all; }</p>
+<p><br></p>
+<p>    /* NAVEGACIÓN INFERIOR */</p>
+<p>    .bottom-nav {</p>
+<p>      position: fixed;</p>
+<p>      bottom: 0;</p>
+<p>      left: 50%;</p>
+<p>      transform: translateX(-50%);</p>
+<p>      width: 100%;</p>
+<p>      max-width: 480px;</p>
+<p>      height: var(--nav-height);</p>
+<p>      background: rgba(10, 15, 28, 0.96);</p>
+<p>      backdrop-filter: blur(16px);</p>
+<p>      border-top: 1px solid rgba(255, 255, 255, 0.09);</p>
+<p>      display: grid;</p>
+<p>      grid-template-columns: repeat(4, 1fr);</p>
+<p>      z-index: 50;</p>
+<p>      padding-bottom: env(safe-area-inset-bottom);</p>
+<p>    }</p>
+<p><br></p>
+<p>    .nav-btn {</p>
+<p>      background: none;</p>
+<p>      border: none;</p>
+<p>      color: var(--text-muted);</p>
+<p>      display: flex;</p>
+<p>      flex-direction: column;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      gap: 3px;</p>
+<p>      font-size: 0.72rem;</p>
+<p>      font-weight: 700;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .nav-btn .nav-icon { font-size: 1.25rem; }</p>
+<p><br></p>
+<p>    .nav-btn.active {</p>
+<p>      color: var(--cyan);</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* MODALES (Anuncio Simulado y Ruleta) */</p>
+<p>    .modal-backdrop {</p>
+<p>      position: fixed;</p>
+<p>      inset: 0;</p>
+<p>      background: rgba(3, 6, 12, 0.88);</p>
+<p>      backdrop-filter: blur(8px);</p>
+<p>      z-index: 100;</p>
+<p>      display: none;</p>
+<p>      align-items: center;</p>
+<p>      justify-content: center;</p>
+<p>      padding: 20px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .modal-backdrop.show {</p>
+<p>      display: flex;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .modal-card {</p>
+<p>      width: 100%;</p>
+<p>      max-width: 380px;</p>
+<p>      background: var(--bg-card);</p>
+<p>      border: 1px solid var(--border-neon);</p>
+<p>      border-radius: 20px;</p>
+<p>      padding: 22px 18px;</p>
+<p>      text-align: center;</p>
+<p>      box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* Ruleta Visual */</p>
+<p>    .wheel-container {</p>
+<p>      position: relative;</p>
+<p>      width: 220px;</p>
+<p>      height: 220px;</p>
+<p>      margin: 14px auto 18px;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .wheel-pointer {</p>
+<p>      position: absolute;</p>
+<p>      top: -10px;</p>
+<p>      left: 50%;</p>
+<p>      transform: translateX(-50%);</p>
+<p>      width: 0;</p>
+<p>      height: 0;</p>
+<p>      border-left: 12px solid transparent;</p>
+<p>      border-right: 12px solid transparent;</p>
+<p>      border-top: 22px solid var(--gold);</p>
+<p>      z-index: 5;</p>
+<p>      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));</p>
+<p>    }</p>
+<p><br></p>
+<p>    #wheelCanvas {</p>
+<p>      width: 220px;</p>
+<p>      height: 220px;</p>
+<p>      border-radius: 50%;</p>
+<p>      border: 4px solid var(--cyan);</p>
+<p>      transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.12, 1);</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* TOASTS */</p>
+<p>    .toast-container {</p>
+<p>      position: fixed;</p>
+<p>      top: 72px;</p>
+<p>      left: 50%;</p>
+<p>      transform: translateX(-50%);</p>
+<p>      z-index: 120;</p>
+<p>      width: 92%;</p>
+<p>      max-width: 420px;</p>
+<p>      display: flex;</p>
+<p>      flex-direction: column;</p>
+<p>      gap: 8px;</p>
+<p>      pointer-events: none;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .toast {</p>
+<p>      background: rgba(16, 23, 38, 0.96);</p>
+<p>      border: 1px solid var(--cyan);</p>
+<p>      color: #fff;</p>
+<p>      padding: 11px 14px;</p>
+<p>      border-radius: 12px;</p>
+<p>      font-size: 0.84rem;</p>
+<p>      font-weight: 600;</p>
+<p>      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);</p>
+<p>      animation: fadeIn 0.2s ease;</p>
+<p>    }</p>
+<p><br></p>
+<p>    .toast.success { border-color: var(--green); }</p>
+<p>    .toast.error { border-color: var(--red); }</p>
+<p>    .toast.gold { border-color: var(--gold); }</p>
+<p><br></p>
+<p>    .text-muted { color: var(--text-muted); font-size: 0.78rem; line-height: 1.4; }</p>
+<p>    .hidden { display: none !important; }</p>
+<p>  &lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>  &lt;div class=&quot;app-shell&quot;&gt;</p>
+<p>    &lt;!-- HEADER SUPERIOR --&gt;</p>
+<p>    &lt;header class=&quot;top-header&quot;&gt;</p>
+<p>      &lt;div class=&quot;user-info&quot;&gt;</p>
+<p>        &lt;div class=&quot;avatar&quot; id=&quot;userAvatar&quot;&gt;C&lt;/div&gt;</p>
+<p>        &lt;div class=&quot;user-meta&quot;&gt;</p>
+<p>          &lt;div class=&quot;user-name&quot; id=&quot;userName&quot;&gt;CryptoMiner&lt;/div&gt;</p>
+<p>          &lt;div class=&quot;user-id&quot; id=&quot;userIdLabel&quot;&gt;ID: 000000&lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>      &lt;div class=&quot;header-right&quot;&gt;</p>
+<p>        &lt;button class=&quot;sound-btn&quot; id=&quot;soundToggleBtn&quot; title=&quot;Sonido&quot;&gt;🔊&lt;/button&gt;</p>
+<p>        &lt;div class=&quot;balance-pill&quot;&gt;</p>
+<p>          &lt;div class=&quot;balance-coins&quot;&gt;&lt;span id=&quot;headerCoins&quot;&gt;0&lt;/span&gt; COINS&lt;/div&gt;</p>
+<p>          &lt;div class=&quot;balance-usdt&quot;&gt;≈ $&lt;span id=&quot;headerUsdt&quot;&gt;0.0000&lt;/span&gt; USDT&lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>    &lt;/header&gt;</p>
+<p><br></p>
+<p>    &lt;div class=&quot;toast-container&quot; id=&quot;toastContainer&quot;&gt;&lt;/div&gt;</p>
+<p><br></p>
+<p>    &lt;!-- CONTENIDO PRINCIPAL --&gt;</p>
+<p>    &lt;main class=&quot;main-content&quot;&gt;</p>
+<p><br></p>
+<p>      &lt;!-- ================= TAB 1: MINAR (TAP &amp; ENERGÍA) ================= --&gt;</p>
+<p>      &lt;section class=&quot;tab-view active&quot; id=&quot;tab-mine&quot;&gt;</p>
+<p>        &lt;div class=&quot;tap-stats-grid&quot;&gt;</p>
+<p>          &lt;div class=&quot;mini-stat&quot;&gt;</p>
+<p>            &lt;div class=&quot;mini-stat-label&quot;&gt;Cupo Minado Hoy&lt;/div&gt;</p>
+<p>            &lt;div class=&quot;mini-stat-value&quot; style=&quot;color: var(--cyan);&quot;&gt;</p>
+<p>              &lt;span id=&quot;dailyMinedText&quot;&gt;0&lt;/span&gt; / &lt;span id=&quot;dailyCapText&quot;&gt;500&lt;/span&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;div class=&quot;mini-stat&quot;&gt;</p>
+<p>            &lt;div class=&quot;mini-stat-label&quot;&gt;Anuncios Vistos&lt;/div&gt;</p>
+<p>            &lt;div class=&quot;mini-stat-value&quot; style=&quot;color: var(--gold);&quot;&gt;</p>
+<p>              📺 &lt;span id=&quot;adsWatchedText&quot;&gt;0&lt;/span&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;div class=&quot;card card-neon&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;⛏️ Minería Tap &amp;amp; Energía&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge&quot;&gt;+&lt;span id=&quot;tapPowerText&quot;&gt;2&lt;/span&gt; COINS / tap&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;div class=&quot;tap-arena&quot;&gt;</p>
+<p>            &lt;button class=&quot;tap-coin-btn&quot; id=&quot;tapCoinBtn&quot; aria-label=&quot;Minar monedas&quot;&gt;</p>
+<p>              &lt;div class=&quot;tap-coin-icon&quot;&gt;⚡&lt;/div&gt;</p>
+<p>              &lt;div class=&quot;tap-coin-label&quot;&gt;MINAR&lt;/div&gt;</p>
+<p>            &lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;div class=&quot;progress-wrap&quot;&gt;</p>
+<p>            &lt;div class=&quot;progress-header&quot;&gt;</p>
+<p>              &lt;span&gt;⚡ Energía disponible&lt;/span&gt;</p>
+<p>              &lt;span&gt;&lt;span id=&quot;energyText&quot;&gt;100&lt;/span&gt; / &lt;span id=&quot;maxEnergyText&quot;&gt;100&lt;/span&gt;&lt;/span&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;progress-bar-bg&quot;&gt;</p>
+<p>              &lt;div class=&quot;progress-bar-fill&quot; id=&quot;energyBar&quot;&gt;&lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;div style=&quot;margin-top: 12px;&quot;&gt;</p>
+<p>            &lt;button class=&quot;btn btn-primary&quot; id=&quot;rechargeEnergyAdBtn&quot;&gt;</p>
+<p>              📺 Recargar Energía (+100%) &amp;amp; +500 Cupo</p>
+<p>            &lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;!-- Cofre y Ruleta con Anuncios --&gt;</p>
+<p>        &lt;div class=&quot;card&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;🎁 Recompensas Patrocinadas&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge badge-gold&quot;&gt;100% Sostenible&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;p class=&quot;text-muted&quot;&gt;</p>
+<p>            El modo gratuito permite hasta &lt;strong&gt;500 COINS/día&lt;/strong&gt;. Desbloquea premios extra y más cupo viendo anuncios cortos.</p>
+<p>          &lt;/p&gt;</p>
+<p>          &lt;div class=&quot;bonus-grid&quot;&gt;</p>
+<p>            &lt;button class=&quot;btn btn-gold&quot; id=&quot;mysteryChestBtn&quot; style=&quot;flex-direction: column; padding: 12px 8px; gap: 4px;&quot;&gt;</p>
+<p>              &lt;span&gt;🧰 Cofre 15m&lt;/span&gt;</p>
+<p>              &lt;span id=&quot;chestStatusText&quot; style=&quot;font-size: 0.72rem; opacity: 0.85;&quot;&gt;Disponible (Ad)&lt;/span&gt;</p>
+<p>            &lt;/button&gt;</p>
+<p>            &lt;button class=&quot;btn btn-purple&quot; id=&quot;openWheelBtn&quot; style=&quot;flex-direction: column; padding: 12px 8px; gap: 4px;&quot;&gt;</p>
+<p>              &lt;span&gt;🎡 Ruleta Diaria&lt;/span&gt;</p>
+<p>              &lt;span id=&quot;wheelStatusText&quot; style=&quot;font-size: 0.72rem; opacity: 0.9;&quot;&gt;Giros: 3/3 (Ad)&lt;/span&gt;</p>
+<p>            &lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/section&gt;</p>
+<p><br></p>
+<p>      &lt;!-- ================= TAB 2: COHETE MULTIPLICADOR (CRASH) ================= --&gt;</p>
+<p>      &lt;section class=&quot;tab-view&quot; id=&quot;tab-crash&quot;&gt;</p>
+<p>        &lt;div class=&quot;card card-neon&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;🚀 Cohete Multiplicador&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge badge-green&quot;&gt;Últimas 10 rondas&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;!-- Historial 10 rondas --&gt;</p>
+<p>          &lt;div class=&quot;history-strip&quot; id=&quot;crashHistoryStrip&quot;&gt;&lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;!-- Canvas Animado --&gt;</p>
+<p>          &lt;div class=&quot;canvas-box&quot;&gt;</p>
+<p>            &lt;canvas id=&quot;rocketCanvas&quot;&gt;&lt;/canvas&gt;</p>
+<p>            &lt;div class=&quot;multiplier-overlay&quot;&gt;</p>
+<p>              &lt;div class=&quot;multiplier-value&quot; id=&quot;crashMultiplierText&quot; style=&quot;color: var(--cyan);&quot;&gt;1.00x&lt;/div&gt;</p>
+<p>              &lt;div class=&quot;multiplier-status&quot; id=&quot;crashStatusText&quot;&gt;Listo para despegar&lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;!-- Controles de Apuesta --&gt;</p>
+<p>          &lt;div class=&quot;bet-controls-row&quot;&gt;</p>
+<p>            &lt;div style=&quot;flex: 1;&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;betAmountInput&quot;&gt;Apuesta (COINS)&lt;/label&gt;</p>
+<p>              &lt;input type=&quot;number&quot; id=&quot;betAmountInput&quot; class=&quot;input-field&quot; value=&quot;100&quot; min=&quot;10&quot; step=&quot;10&quot; /&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;div class=&quot;quick-bets&quot;&gt;</p>
+<p>            &lt;button class=&quot;chip-btn&quot; data-bet=&quot;50&quot;&gt;50&lt;/button&gt;</p>
+<p>            &lt;button class=&quot;chip-btn&quot; data-bet=&quot;100&quot;&gt;100&lt;/button&gt;</p>
+<p>            &lt;button class=&quot;chip-btn&quot; data-bet=&quot;half&quot;&gt;1/2&lt;/button&gt;</p>
+<p>            &lt;button class=&quot;chip-btn&quot; data-bet=&quot;max&quot;&gt;MAX&lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;button class=&quot;btn btn-primary&quot; id=&quot;crashActionBtn&quot;&gt;</p>
+<p>            🚀 DESPEGAR COHETE</p>
+<p>          &lt;/button&gt;</p>
+<p><br></p>
+<p>          &lt;!-- Botón Duplicar Premio del Cohete (Anuncio Recompensado) --&gt;</p>
+<p>          &lt;div id=&quot;doubleWinContainer&quot; class=&quot;hidden&quot; style=&quot;margin-top: 10px;&quot;&gt;</p>
+<p>            &lt;button class=&quot;btn btn-gold&quot; id=&quot;doubleWinAdBtn&quot;&gt;</p>
+<p>              📺 Duplicar Ganancia (+&lt;span id=&quot;doubleWinAmount&quot;&gt;0&lt;/span&gt; COINS)</p>
+<p>            &lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/section&gt;</p>
+<p><br></p>
+<p>      &lt;!-- ================= TAB 3: REFERIDOS ================= --&gt;</p>
+<p>      &lt;section class=&quot;tab-view&quot; id=&quot;tab-friends&quot;&gt;</p>
+<p>        &lt;div class=&quot;card card-neon&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;🤝 Programa de Referidos&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge badge-green&quot;&gt;+10% Comisión&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;p class=&quot;text-muted&quot; style=&quot;margin-bottom: 12px;&quot;&gt;</p>
+<p>            Invita a tus amigos con tu enlace único de Telegram. Ganas automáticamente el &lt;strong&gt;10% en COINS&lt;/strong&gt; de todo lo que tus invitados generen viendo anuncios recompensados.</p>
+<p>          &lt;/p&gt;</p>
+<p><br></p>
+<p>          &lt;div class=&quot;tap-stats-grid&quot;&gt;</p>
+<p>            &lt;div class=&quot;mini-stat&quot;&gt;</p>
+<p>              &lt;div class=&quot;mini-stat-label&quot;&gt;Amigos Invitados&lt;/div&gt;</p>
+<p>              &lt;div class=&quot;mini-stat-value&quot; id=&quot;refCountText&quot;&gt;0&lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;mini-stat&quot;&gt;</p>
+<p>              &lt;div class=&quot;mini-stat-label&quot;&gt;Ganado por Referidos&lt;/div&gt;</p>
+<p>              &lt;div class=&quot;mini-stat-value&quot; style=&quot;color: var(--gold);&quot; id=&quot;refEarnedText&quot;&gt;0 COINS&lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;label class=&quot;form-label&quot;&gt;Tu enlace único de invitación:&lt;/label&gt;</p>
+<p>          &lt;div class=&quot;copy-box&quot;&gt;</p>
+<p>            &lt;span class=&quot;copy-text&quot; id=&quot;referralLinkText&quot;&gt;https://t.me/TU_BOT?start=REF_0&lt;/span&gt;</p>
+<p>            &lt;button class=&quot;btn btn-primary btn-sm&quot; id=&quot;copyRefBtn&quot;&gt;Copiar&lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;button class=&quot;btn btn-purple&quot; id=&quot;shareRefTgBtn&quot;&gt;</p>
+<p>            ✈️ Compartir en Telegram</p>
+<p>          &lt;/button&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;div class=&quot;card&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;📊 Economía Sostenible&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;p class=&quot;text-muted&quot;&gt;</p>
+<p>            • Conversión fija: &lt;strong&gt;10,000 COINS = 1.00 USDT&lt;/strong&gt;&lt;br /&gt;</p>
+<p>            • Tope gratuito sin anuncios: &lt;strong&gt;500 COINS / día&lt;/strong&gt;&lt;br /&gt;</p>
+<p>            • Las recompensas de referidos provienen exclusivamente de ingresos publicitarios reales, evitando inflación en el sistema.</p>
+<p>          &lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/section&gt;</p>
+<p><br></p>
+<p>      &lt;!-- ================= TAB 4: BILLETERA (DEPÓSITOS Y RETIROS) ================= --&gt;</p>
+<p>      &lt;section class=&quot;tab-view&quot; id=&quot;tab-wallet&quot;&gt;</p>
+<p>        &lt;div class=&quot;card card-neon&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;💼 Balance de Billetera&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge badge-gold&quot;&gt;10k = $1 USDT&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;div style=&quot;font-size: 1.75rem; font-weight: 900; color: var(--gold);&quot;&gt;</p>
+<p>            &lt;span id=&quot;walletCoinsText&quot;&gt;0&lt;/span&gt; &lt;span style=&quot;font-size: 0.95rem;&quot;&gt;COINS&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;div style=&quot;font-size: 0.92rem; color: var(--cyan); font-weight: 700; margin-top: 2px;&quot;&gt;</p>
+<p>            Equivalente: $&lt;span id=&quot;walletUsdtText&quot;&gt;0.0000&lt;/span&gt; USDT</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;div class=&quot;sub-tabs&quot;&gt;</p>
+<p>          &lt;button class=&quot;sub-tab-btn active&quot; data-wtab=&quot;deposit&quot;&gt;📥 Depositar&lt;/button&gt;</p>
+<p>          &lt;button class=&quot;sub-tab-btn&quot; data-wtab=&quot;withdraw&quot;&gt;📤 Retirar&lt;/button&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;!-- SUB-TAB DEPOSITAR --&gt;</p>
+<p>        &lt;div id=&quot;wallet-deposit-panel&quot; class=&quot;card&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;📥 Depositar USDT&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge&quot;&gt;Acreditación Manual&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;p class=&quot;text-muted&quot; style=&quot;margin-bottom: 10px;&quot;&gt;</p>
+<p>            Envía USDT por &lt;strong&gt;Red BEP20 (BSC)&lt;/strong&gt; o &lt;strong&gt;Binance Pay&lt;/strong&gt; y registra el ID de transacción para acreditar tus COINS.</p>
+<p>          &lt;/p&gt;</p>
+<p><br></p>
+<p>          &lt;label class=&quot;form-label&quot;&gt;Dirección USDT (Red BEP20 / BSC):&lt;/label&gt;</p>
+<p>          &lt;div class=&quot;copy-box&quot;&gt;</p>
+<p>            &lt;span class=&quot;copy-text&quot; id=&quot;depositBep20Text&quot;&gt;0x0000...&lt;/span&gt;</p>
+<p>            &lt;button class=&quot;btn btn-outline btn-sm&quot; id=&quot;copyBep20Btn&quot;&gt;Copiar&lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;label class=&quot;form-label&quot;&gt;ID de Binance Pay:&lt;/label&gt;</p>
+<p>          &lt;div class=&quot;copy-box&quot;&gt;</p>
+<p>            &lt;span class=&quot;copy-text&quot; id=&quot;depositBinancePayText&quot;&gt;000000000&lt;/span&gt;</p>
+<p>            &lt;button class=&quot;btn btn-outline btn-sm&quot; id=&quot;copyBinancePayBtn&quot;&gt;Copiar&lt;/button&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;form id=&quot;depositForm&quot; style=&quot;margin-top: 12px;&quot;&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;depMethod&quot;&gt;Método utilizado&lt;/label&gt;</p>
+<p>              &lt;select id=&quot;depMethod&quot; class=&quot;input-field&quot;&gt;</p>
+<p>                &lt;option value=&quot;USDT BEP20&quot;&gt;USDT (Red BEP20)&lt;/option&gt;</p>
+<p>                &lt;option value=&quot;Binance Pay&quot;&gt;Binance Pay ID&lt;/option&gt;</p>
+<p>              &lt;/select&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;depAmountUsdt&quot;&gt;Monto depositado (USDT)&lt;/label&gt;</p>
+<p>              &lt;input type=&quot;number&quot; id=&quot;depAmountUsdt&quot; class=&quot;input-field&quot; placeholder=&quot;Ej: 5.00&quot; min=&quot;0.5&quot; step=&quot;0.01&quot; required /&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;depTxId&quot;&gt;ID de Transacción (TXID / Order ID)&lt;/label&gt;</p>
+<p>              &lt;input type=&quot;text&quot; id=&quot;depTxId&quot; class=&quot;input-field&quot; placeholder=&quot;Pega aquí el hash o ID de orden&quot; required /&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Enviar Solicitud de Depósito&lt;/button&gt;</p>
+<p>          &lt;/form&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;!-- SUB-TAB RETIRAR --&gt;</p>
+<p>        &lt;div id=&quot;wallet-withdraw-panel&quot; class=&quot;card hidden&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;📤 Retirar Ganancias&lt;/span&gt;</p>
+<p>            &lt;span class=&quot;badge badge-gold&quot;&gt;Mín: 20,000 COINS&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;!-- Requisito de Anuncios --&gt;</p>
+<p>          &lt;div class=&quot;progress-wrap&quot; style=&quot;margin-bottom: 14px;&quot;&gt;</p>
+<p>            &lt;div class=&quot;progress-header&quot;&gt;</p>
+<p>              &lt;span&gt;📺 Requisito de Anuncios Vistos&lt;/span&gt;</p>
+<p>              &lt;span&gt;&lt;span id=&quot;wdAdsCount&quot;&gt;0&lt;/span&gt; / &lt;span id=&quot;wdAdsReq&quot;&gt;20&lt;/span&gt;&lt;/span&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;progress-bar-bg&quot;&gt;</p>
+<p>              &lt;div class=&quot;progress-bar-fill&quot; id=&quot;wdAdsBar&quot; style=&quot;background: linear-gradient(90deg, var(--purple), var(--gold));&quot;&gt;&lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p><br></p>
+<p>          &lt;form id=&quot;withdrawForm&quot;&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;wdMethod&quot;&gt;Método de Retiro&lt;/label&gt;</p>
+<p>              &lt;select id=&quot;wdMethod&quot; class=&quot;input-field&quot;&gt;</p>
+<p>                &lt;option value=&quot;Binance Pay ID&quot;&gt;Binance Pay ID (Sin comisión)&lt;/option&gt;</p>
+<p>                &lt;option value=&quot;USDT BEP20&quot;&gt;USDT (Red BEP20)&lt;/option&gt;</p>
+<p>              &lt;/select&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;wdAddress&quot;&gt;Tu ID de Binance Pay o Dirección BEP20&lt;/label&gt;</p>
+<p>              &lt;input type=&quot;text&quot; id=&quot;wdAddress&quot; class=&quot;input-field&quot; placeholder=&quot;Ej: 482910384 o 0x...&quot; required /&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>              &lt;label class=&quot;form-label&quot; for=&quot;wdCoins&quot;&gt;Monto en COINS (Mín. 20,000 = $2.00 USDT)&lt;/label&gt;</p>
+<p>              &lt;input type=&quot;number&quot; id=&quot;wdCoins&quot; class=&quot;input-field&quot; placeholder=&quot;20000&quot; min=&quot;20000&quot; step=&quot;100&quot; required /&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;button type=&quot;submit&quot; class=&quot;btn btn-green&quot;&gt;Solicitar Retiro&lt;/button&gt;</p>
+<p>          &lt;/form&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;!-- HISTORIAL DE TRANSACCIONES --&gt;</p>
+<p>        &lt;div class=&quot;card&quot;&gt;</p>
+<p>          &lt;div class=&quot;section-title&quot;&gt;</p>
+<p>            &lt;span&gt;📜 Historial de Transacciones&lt;/span&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;div id=&quot;txHistoryList&quot;&gt;</p>
+<p>            &lt;p class=&quot;text-muted&quot;&gt;Aún no hay movimientos registrados.&lt;/p&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>      &lt;/section&gt;</p>
+<p>    &lt;/main&gt;</p>
+<p><br></p>
+<p>    &lt;!-- NAVEGACIÓN INFERIOR --&gt;</p>
+<p>    &lt;nav class=&quot;bottom-nav&quot;&gt;</p>
+<p>      &lt;button class=&quot;nav-btn active&quot; data-tab=&quot;mine&quot;&gt;</p>
+<p>        &lt;span class=&quot;nav-icon&quot;&gt;⛏️&lt;/span&gt;</p>
+<p>        &lt;span&gt;Minar&lt;/span&gt;</p>
+<p>      &lt;/button&gt;</p>
+<p>      &lt;button class=&quot;nav-btn&quot; data-tab=&quot;crash&quot;&gt;</p>
+<p>        &lt;span class=&quot;nav-icon&quot;&gt;🚀&lt;/span&gt;</p>
+<p>        &lt;span&gt;Cohete&lt;/span&gt;</p>
+<p>      &lt;/button&gt;</p>
+<p>      &lt;button class=&quot;nav-btn&quot; data-tab=&quot;friends&quot;&gt;</p>
+<p>        &lt;span class=&quot;nav-icon&quot;&gt;🤝&lt;/span&gt;</p>
+<p>        &lt;span&gt;Amigos&lt;/span&gt;</p>
+<p>      &lt;/button&gt;</p>
+<p>      &lt;button class=&quot;nav-btn&quot; data-tab=&quot;wallet&quot;&gt;</p>
+<p>        &lt;span class=&quot;nav-icon&quot;&gt;💼&lt;/span&gt;</p>
+<p>        &lt;span&gt;Billetera&lt;/span&gt;</p>
+<p>      &lt;/button&gt;</p>
+<p>    &lt;/nav&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;!-- MODAL: SIMULADOR DE ANUNCIO RECOMPENSADO --&gt;</p>
+<p>  &lt;div class=&quot;modal-backdrop&quot; id=&quot;adModal&quot;&gt;</p>
+<p>    &lt;div class=&quot;modal-card&quot;&gt;</p>
+<p>      &lt;span class=&quot;badge badge-gold&quot; style=&quot;margin-bottom: 10px; display: inline-block;&quot;&gt;ANUNCIO PATROCINADO&lt;/span&gt;</p>
+<p>      &lt;h3 id=&quot;adTitle&quot; style=&quot;margin-bottom: 8px;&quot;&gt;Cargando Recompensa...&lt;/h3&gt;</p>
+<p>      &lt;p class=&quot;text-muted&quot; id=&quot;adSubtitle&quot; style=&quot;margin-bottom: 16px;&quot;&gt;</p>
+<p>        Espera a que finalice el contador para acreditar tu premio en COINS.</p>
+<p>      &lt;/p&gt;</p>
+<p>      &lt;div style=&quot;font-size: 2.2rem; font-weight: 900; color: var(--cyan); margin-bottom: 12px;&quot; id=&quot;adCountdownText&quot;&gt;5s&lt;/div&gt;</p>
+<p>      &lt;div class=&quot;progress-bar-bg&quot; style=&quot;margin-bottom: 16px;&quot;&gt;</p>
+<p>        &lt;div class=&quot;progress-bar-fill&quot; id=&quot;adProgressBar&quot; style=&quot;width: 0%;&quot;&gt;&lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>      &lt;button class=&quot;btn btn-green hidden&quot; id=&quot;adClaimBtn&quot;&gt;✅ Reclamar Recompensa&lt;/button&gt;</p>
+<p>    &lt;/div&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;!-- MODAL: RULETA DIARIA --&gt;</p>
+<p>  &lt;div class=&quot;modal-backdrop&quot; id=&quot;wheelModal&quot;&gt;</p>
+<p>    &lt;div class=&quot;modal-card&quot;&gt;</p>
+<p>      &lt;div class=&quot;section-title&quot; style=&quot;margin-bottom: 4px;&quot;&gt;</p>
+<p>        &lt;span&gt;🎡 Ruleta CryptoMiner&lt;/span&gt;</p>
+<p>        &lt;button class=&quot;btn btn-outline btn-sm&quot; id=&quot;closeWheelBtn&quot;&gt;✕&lt;/button&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>      &lt;p class=&quot;text-muted&quot;&gt;Gira la ruleta viendo un anuncio recompensado y gana hasta &lt;strong&gt;1,000 COINS&lt;/strong&gt;.&lt;/p&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;wheel-container&quot;&gt;</p>
+<p>        &lt;div class=&quot;wheel-pointer&quot;&gt;&lt;/div&gt;</p>
+<p>        &lt;canvas id=&quot;wheelCanvas&quot; width=&quot;220&quot; height=&quot;220&quot;&gt;&lt;/canvas&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>      &lt;button class=&quot;btn btn-gold&quot; id=&quot;spinWheelAdBtn&quot;&gt;</p>
+<p>        📺 Ver Anuncio y Girar (&lt;span id=&quot;wheelSpinsLeft&quot;&gt;3&lt;/span&gt; disponibles)</p>
+<p>      &lt;/button&gt;</p>
+<p>    &lt;/div&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;script&gt;</p>
+<p>    /* =========================================================================</p>
+<p>       CONFIGURACIÓN PRINCIPAL (EDITABLE PARA TU PROYECTO)</p>
+<p>       ========================================================================= */</p>
+<p>    const CONFIG = {</p>
+<p>      BOT_USERNAME: &quot;TU_BOT&quot;, // Sin @, ej: &quot;CryptoMinerDashBot&quot;</p>
+<p>      COINS_PER_USDT: 10000,</p>
+<p>      DAILY_FREE_LIMIT: 500,</p>
+<p>      AD_EXTRA_CAP_BONUS: 500,</p>
+<p>      MAX_ENERGY: 100,</p>
+<p>      ENERGY_PER_TAP: 1,</p>
+<p>      COINS_PER_TAP: 2,</p>
+<p>      ENERGY_REGEN_MS: 3000, // +1 energía cada 3 segundos</p>
+<p>      CHEST_COOLDOWN_MS: 15 * 60 * 1000, // 15 minutos</p>
+<p>      DAILY_WHEEL_MAX_SPINS: 3,</p>
+<p>      MIN_WITHDRAW_COINS: 20000, // 2.00 USDT</p>
+<p>      MIN_ADS_FOR_WITHDRAW: 20,</p>
+<p>      DEPOSIT_BEP20_ADDRESS: &quot;0x71C7656EC7ab88b098defB751B7401B5f6d8976F&quot;,</p>
+<p>      DEPOSIT_BINANCE_PAY_ID: &quot;498271635&quot;,</p>
+<p>      USE_AD_SIMULATOR: true, // Cambiar a false cuando pegues el SDK real en showRewardedAd</p>
+<p>      STORAGE_KEY: &quot;cryptominer_tap_crash_v1&quot;</p>
+<p>    };</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       INTEGRACIÓN TELEGRAM WEB APP</p>
+<p>       ========================================================================= */</p>
+<p>    const tg = window.Telegram &amp;&amp; window.Telegram.WebApp ? window.Telegram.WebApp : null;</p>
+<p><br></p>
+<p>    function initTelegram() {</p>
+<p>      if (tg) {</p>
+<p>        try {</p>
+<p>          tg.ready();</p>
+<p>          tg.expand();</p>
+<p>          if (tg.setHeaderColor) tg.setHeaderColor(&quot;#070b14&quot;);</p>
+<p>          if (tg.setBackgroundColor) tg.setBackgroundColor(&quot;#070b14&quot;);</p>
+<p>        } catch (e) {</p>
+<p>          console.warn(&quot;Telegram WebApp init warning:&quot;, e);</p>
+<p>        }</p>
+<p>      }</p>
+<p><br></p>
+<p>      const tgUser = tg &amp;&amp; tg.initDataUnsafe &amp;&amp; tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;</p>
+<p>      const userName = tgUser &amp;&amp; tgUser.first_name ? tgUser.first_name : &quot;Minero Invitado&quot;;</p>
+<p>      const userId = tgUser &amp;&amp; tgUser.id ? String(tgUser.id) : &quot;10045892&quot;;</p>
+<p><br></p>
+<p>      return { userName, userId };</p>
+<p>    }</p>
+<p><br></p>
+<p>    function haptic(type = &quot;light&quot;) {</p>
+<p>      try {</p>
+<p>        if (tg &amp;&amp; tg.HapticFeedback) {</p>
+<p>          if (type === &quot;success&quot; || type === &quot;error&quot; || type === &quot;warning&quot;) {</p>
+<p>            tg.HapticFeedback.notificationOccurred(type);</p>
+<p>          } else {</p>
+<p>            tg.HapticFeedback.impactOccurred(type);</p>
+<p>          }</p>
+<p>        }</p>
+<p>      } catch (_) {}</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API — CERO DEPENDENCIAS)</p>
+<p>       ========================================================================= */</p>
+<p>    let audioCtx = null;</p>
+<p>    function playTone(freq, duration = 0.08, type = &quot;sine&quot;, vol = 0.06) {</p>
+<p>      if (!state.soundEnabled) return;</p>
+<p>      try {</p>
+<p>        if (!audioCtx) {</p>
+<p>          audioCtx = new (window.AudioContext || window.webkitAudioContext)();</p>
+<p>        }</p>
+<p>        if (audioCtx.state === &quot;suspended&quot;) audioCtx.resume();</p>
+<p>        const osc = audioCtx.createOscillator();</p>
+<p>        const gain = audioCtx.createGain();</p>
+<p>        osc.type = type;</p>
+<p>        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);</p>
+<p>        gain.gain.setValueAtTime(vol, audioCtx.currentTime);</p>
+<p>        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);</p>
+<p>        osc.connect(gain);</p>
+<p>        gain.connect(audioCtx.destination);</p>
+<p>        osc.start();</p>
+<p>        osc.stop(audioCtx.currentTime + duration);</p>
+<p>      } catch (_) {}</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       ESTADO GLOBAL Y PERSISTENCIA (LISTO PARA FIREBASE / SUPABASE)</p>
+<p>       ========================================================================= */</p>
+<p>    function getTodayStr() {</p>
+<p>      const d = new Date();</p>
+<p>      return d.toISOString().slice(0, 10);</p>
+<p>    }</p>
+<p><br></p>
+<p>    const defaultState = {</p>
+<p>      userId: &quot;10045892&quot;,</p>
+<p>      userName: &quot;Minero Invitado&quot;,</p>
+<p>      coins: 250, // Bono inicial ligero para poder probar ambos modos</p>
+<p>      energy: CONFIG.MAX_ENERGY,</p>
+<p>      dailyMined: 0,</p>
+<p>      dailyMineCap: CONFIG.DAILY_FREE_LIMIT,</p>
+<p>      lastActiveDate: getTodayStr(),</p>
+<p>      adsWatched: 0,</p>
+<p>      lastChestTime: 0,</p>
+<p>      wheelSpinsToday: 0,</p>
+<p>      referralsCount: 0,</p>
+<p>      referralEarnings: 0,</p>
+<p>      crashHistory: [1.45, 2.84, 1.12, 4.20, 1.88, 1.05, 6.15, 2.10, 1.32, 3.05],</p>
+<p>      transactions: [],</p>
+<p>      soundEnabled: true</p>
+<p>    };</p>
+<p><br></p>
+<p>    let state = { ...defaultState };</p>
+<p><br></p>
+<p>    function loadState(tgInfo) {</p>
+<p>      try {</p>
+<p>        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);</p>
+<p>        if (raw) {</p>
+<p>          const parsed = JSON.parse(raw);</p>
+<p>          state = { ...defaultState, ...parsed };</p>
+<p>        }</p>
+<p>      } catch (e) {</p>
+<p>        console.warn(&quot;Error leyendo localStorage:&quot;, e);</p>
+<p>      }</p>
+<p><br></p>
+<p>      state.userId = tgInfo.userId;</p>
+<p>      state.userName = tgInfo.userName;</p>
+<p><br></p>
+<p>      checkDailyReset();</p>
+<p>      saveState();</p>
+<p>    }</p>
+<p><br></p>
+<p>    function saveState() {</p>
+<p>      try {</p>
+<p>        // PUNTO DE EXTENSIÓN: Aquí puedes sincronizar `state` con Firebase / Supabase</p>
+<p>        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state));</p>
+<p>      } catch (e) {</p>
+<p>        console.warn(&quot;Error guardando localStorage:&quot;, e);</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    function checkDailyReset() {</p>
+<p>      const today = getTodayStr();</p>
+<p>      if (state.lastActiveDate !== today) {</p>
+<p>        state.lastActiveDate = today;</p>
+<p>        state.dailyMined = 0;</p>
+<p>        state.dailyMineCap = CONFIG.DAILY_FREE_LIMIT;</p>
+<p>        state.wheelSpinsToday = 0;</p>
+<p>        saveState();</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       UTILIDADES DE INTERFAZ Y TOASTS</p>
+<p>       ========================================================================= */</p>
+<p>    function showToast(message, type = &quot;info&quot;) {</p>
+<p>      const container = document.getElementById(&quot;toastContainer&quot;);</p>
+<p>      const toast = document.createElement(&quot;div&quot;);</p>
+<p>      toast.className = `toast ${type}`;</p>
+<p>      toast.textContent = message;</p>
+<p>      container.appendChild(toast);</p>
+<p>      setTimeout(() =&gt; {</p>
+<p>        toast.style.opacity = &quot;0&quot;;</p>
+<p>        toast.style.transition = &quot;opacity 0.25s ease&quot;;</p>
+<p>        setTimeout(() =&gt; toast.remove(), 250);</p>
+<p>      }, 2800);</p>
+<p>    }</p>
+<p><br></p>
+<p>    function formatCoins(num) {</p>
+<p>      return Math.floor(num).toLocaleString(&quot;es-ES&quot;);</p>
+<p>    }</p>
+<p><br></p>
+<p>    function coinsToUsdt(coins) {</p>
+<p>      return (coins / CONFIG.COINS_PER_USDT).toFixed(4);</p>
+<p>    }</p>
+<p><br></p>
+<p>    function copyText(text, label) {</p>
+<p>      if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {</p>
+<p>        navigator.clipboard.writeText(text)</p>
+<p>          .then(() =&gt; showToast(`${label} copiado al portapapeles`, &quot;success&quot;))</p>
+<p>          .catch(() =&gt; fallbackCopy(text, label));</p>
+<p>      } else {</p>
+<p>        fallbackCopy(text, label);</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    function fallbackCopy(text, label) {</p>
+<p>      const ta = document.createElement(&quot;textarea&quot;);</p>
+<p>      ta.value = text;</p>
+<p>      document.body.appendChild(ta);</p>
+<p>      ta.select();</p>
+<p>      document.execCommand(&quot;copy&quot;);</p>
+<p>      ta.remove();</p>
+<p>      showToast(`${label} copiado al portapapeles`, &quot;success&quot;);</p>
+<p>    }</p>
+<p><br></p>
+<p>    function renderAll() {</p>
+<p>      checkDailyReset();</p>
+<p><br></p>
+<p>      // Header</p>
+<p>      document.getElementById(&quot;userName&quot;).textContent = state.userName;</p>
+<p>      document.getElementById(&quot;userAvatar&quot;).textContent = state.userName.charAt(0).toUpperCase();</p>
+<p>      document.getElementById(&quot;userIdLabel&quot;).textContent = `ID: ${state.userId}`;</p>
+<p>      document.getElementById(&quot;soundToggleBtn&quot;).textContent = state.soundEnabled ? &quot;🔊&quot; : &quot;🔇&quot;;</p>
+<p><br></p>
+<p>      document.getElementById(&quot;headerCoins&quot;).textContent = formatCoins(state.coins);</p>
+<p>      document.getElementById(&quot;headerUsdt&quot;).textContent = coinsToUsdt(state.coins);</p>
+<p><br></p>
+<p>      // Tap &amp; Energía</p>
+<p>      document.getElementById(&quot;dailyMinedText&quot;).textContent = formatCoins(state.dailyMined);</p>
+<p>      document.getElementById(&quot;dailyCapText&quot;).textContent = formatCoins(state.dailyMineCap);</p>
+<p>      document.getElementById(&quot;adsWatchedText&quot;).textContent = state.adsWatched;</p>
+<p>      document.getElementById(&quot;tapPowerText&quot;).textContent = CONFIG.COINS_PER_TAP;</p>
+<p>      document.getElementById(&quot;energyText&quot;).textContent = state.energy;</p>
+<p>      document.getElementById(&quot;maxEnergyText&quot;).textContent = CONFIG.MAX_ENERGY;</p>
+<p>      document.getElementById(&quot;energyBar&quot;).style.width = `${(state.energy / CONFIG.MAX_ENERGY) * 100}%`;</p>
+<p><br></p>
+<p>      const spinsLeft = Math.max(0, CONFIG.DAILY_WHEEL_MAX_SPINS - state.wheelSpinsToday);</p>
+<p>      document.getElementById(&quot;wheelStatusText&quot;).textContent = `Giros: ${spinsLeft}/${CONFIG.DAILY_WHEEL_MAX_SPINS} (Ad)`;</p>
+<p>      document.getElementById(&quot;wheelSpinsLeft&quot;).textContent = spinsLeft;</p>
+<p><br></p>
+<p>      // Cohete Crash History</p>
+<p>      renderCrashHistory();</p>
+<p><br></p>
+<p>      // Referidos</p>
+<p>      const refUrl = `https://t.me/${CONFIG.BOT_USERNAME}?start=REF_${state.userId}`;</p>
+<p>      document.getElementById(&quot;referralLinkText&quot;).textContent = refUrl;</p>
+<p>      document.getElementById(&quot;refCountText&quot;).textContent = state.referralsCount;</p>
+<p>      document.getElementById(&quot;refEarnedText&quot;).textContent = `${formatCoins(state.referralEarnings)} COINS`;</p>
+<p><br></p>
+<p>      // Billetera</p>
+<p>      document.getElementById(&quot;walletCoinsText&quot;).textContent = formatCoins(state.coins);</p>
+<p>      document.getElementById(&quot;walletUsdtText&quot;).textContent = coinsToUsdt(state.coins);</p>
+<p>      document.getElementById(&quot;depositBep20Text&quot;).textContent = CONFIG.DEPOSIT_BEP20_ADDRESS;</p>
+<p>      document.getElementById(&quot;depositBinancePayText&quot;).textContent = CONFIG.DEPOSIT_BINANCE_PAY_ID;</p>
+<p><br></p>
+<p>      const adsPct = Math.min(100, (state.adsWatched / CONFIG.MIN_ADS_FOR_WITHDRAW) * 100);</p>
+<p>      document.getElementById(&quot;wdAdsCount&quot;).textContent = state.adsWatched;</p>
+<p>      document.getElementById(&quot;wdAdsReq&quot;).textContent = CONFIG.MIN_ADS_FOR_WITHDRAW;</p>
+<p>      document.getElementById(&quot;wdAdsBar&quot;).style.width = `${adsPct}%`;</p>
+<p><br></p>
+<p>      renderTransactions();</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       SISTEMA CENTRAL DE ANUNCIOS RECOMPENSADOS</p>
+<p>       ========================================================================= */</p>
+<p>    let activeAdTimer = null;</p>
+<p><br></p>
+<p>    function showRewardedAd(onRewardCallback, title = &quot;Anuncio Recompensado&quot;) {</p>
+<p>      // =======================================================================</p>
+<p>      // PEGAR AQUÍ CÓDIGO DE ADSTERRA / MONETAG / ADSGRAM</p>
+<p>      // Ejemplo para Adsgram:</p>
+<p>      // if (!CONFIG.USE_AD_SIMULATOR &amp;&amp; window.Adsgram) {</p>
+<p>      //   const AdController = window.Adsgram.init({ blockId: &quot;TU_BLOCK_ID&quot; });</p>
+<p>      //   AdController.show().then(() =&gt; {</p>
+<p>      //     state.adsWatched += 1;</p>
+<p>      //     saveState();</p>
+<p>      //     onRewardCallback();</p>
+<p>      //     renderAll();</p>
+<p>      //   }).catch(() =&gt; {</p>
+<p>      //     showToast(&quot;Debes ver el anuncio completo para recibir la recompensa&quot;, &quot;error&quot;);</p>
+<p>      //   });</p>
+<p>      //   return;</p>
+<p>      // }</p>
+<p>      //</p>
+<p>      // Ejemplo para Monetag Rewarded Interstitial:</p>
+<p>      // if (!CONFIG.USE_AD_SIMULATOR &amp;&amp; typeof show_XXXXXXX === &quot;function&quot;) {</p>
+<p>      //   show_XXXXXXX().then(() =&gt; {</p>
+<p>      //     state.adsWatched += 1;</p>
+<p>      //     saveState();</p>
+<p>      //     onRewardCallback();</p>
+<p>      //     renderAll();</p>
+<p>      //   });</p>
+<p>      //   return;</p>
+<p>      // }</p>
+<p>      // =======================================================================</p>
+<p><br></p>
+<p>      // Simulador de Anuncio de 5 segundos (para pruebas inmediatas)</p>
+<p>      const modal = document.getElementById(&quot;adModal&quot;);</p>
+<p>      const titleEl = document.getElementById(&quot;adTitle&quot;);</p>
+<p>      const countEl = document.getElementById(&quot;adCountdownText&quot;);</p>
+<p>      const barEl = document.getElementById(&quot;adProgressBar&quot;);</p>
+<p>      const claimBtn = document.getElementById(&quot;adClaimBtn&quot;);</p>
+<p><br></p>
+<p>      titleEl.textContent = title;</p>
+<p>      claimBtn.classList.add(&quot;hidden&quot;);</p>
+<p>      modal.classList.add(&quot;show&quot;);</p>
+<p><br></p>
+<p>      let remaining = 5;</p>
+<p>      countEl.textContent = `${remaining}s`;</p>
+<p>      barEl.style.width = &quot;0%&quot;;</p>
+<p><br></p>
+<p>      if (activeAdTimer) clearInterval(activeAdTimer);</p>
+<p><br></p>
+<p>      let step = 0;</p>
+<p>      const totalSteps = 50; // 5s en intervalos de 100ms</p>
+<p>      activeAdTimer = setInterval(() =&gt; {</p>
+<p>        step++;</p>
+<p>        const progress = (step / totalSteps) * 100;</p>
+<p>        barEl.style.width = `${progress}%`;</p>
+<p><br></p>
+<p>        const secLeft = Math.ceil((totalSteps - step) / 10);</p>
+<p>        countEl.textContent = secLeft &gt; 0 ? `${secLeft}s` : &quot;¡Listo!&quot;;</p>
+<p><br></p>
+<p>        if (step &gt;= totalSteps) {</p>
+<p>          clearInterval(activeAdTimer);</p>
+<p>          activeAdTimer = null;</p>
+<p>          claimBtn.classList.remove(&quot;hidden&quot;);</p>
+<p>          haptic(&quot;success&quot;);</p>
+<p>        }</p>
+<p>      }, 100);</p>
+<p><br></p>
+<p>      claimBtn.onclick = () =&gt; {</p>
+<p>        modal.classList.remove(&quot;show&quot;);</p>
+<p>        state.adsWatched += 1;</p>
+<p>        saveState();</p>
+<p>        if (typeof onRewardCallback === &quot;function&quot;) onRewardCallback();</p>
+<p>        renderAll();</p>
+<p>      };</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       MODO 1: TAP &amp; ENERGÍA + COFRE + RULETA</p>
+<p>       ========================================================================= */</p>
+<p>    const tapBtn = document.getElementById(&quot;tapCoinBtn&quot;);</p>
+<p><br></p>
+<p>    function handleTap(clientX, clientY) {</p>
+<p>      checkDailyReset();</p>
+<p><br></p>
+<p>      if (state.energy &lt; CONFIG.ENERGY_PER_TAP) {</p>
+<p>        haptic(&quot;error&quot;);</p>
+<p>        showToast(&quot;¡Sin energía! Recarga viendo un anuncio.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      if (state.dailyMined &gt;= state.dailyMineCap) {</p>
+<p>        haptic(&quot;warning&quot;);</p>
+<p>        showToast(&quot;Cupo de minado alcanzado. Mira un anuncio para desbloquear +500 COINS de cupo.&quot;, &quot;gold&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      const spaceLeft = state.dailyMineCap - state.dailyMined;</p>
+<p>      const earned = Math.min(CONFIG.COINS_PER_TAP, spaceLeft);</p>
+<p><br></p>
+<p>      state.energy -= CONFIG.ENERGY_PER_TAP;</p>
+<p>      state.coins += earned;</p>
+<p>      state.dailyMined += earned;</p>
+<p><br></p>
+<p>      saveState();</p>
+<p>      renderAll();</p>
+<p>      haptic(&quot;light&quot;);</p>
+<p>      playTone(540 + Math.random() * 140, 0.06, &quot;triangle&quot;, 0.05);</p>
+<p><br></p>
+<p>      spawnParticle(clientX, clientY, `+${earned}`);</p>
+<p>    }</p>
+<p><br></p>
+<p>    function spawnParticle(x, y, text) {</p>
+<p>      const el = document.createElement(&quot;div&quot;);</p>
+<p>      el.className = &quot;floating-particle&quot;;</p>
+<p>      el.textContent = text;</p>
+<p>      el.style.left = `${x}px`;</p>
+<p>      el.style.top = `${y - 16}px`;</p>
+<p>      document.body.appendChild(el);</p>
+<p>      setTimeout(() =&gt; el.remove(), 750);</p>
+<p>    }</p>
+<p><br></p>
+<p>    tapBtn.addEventListener(&quot;pointerdown&quot;, (e) =&gt; {</p>
+<p>      tapBtn.classList.add(&quot;pressed&quot;);</p>
+<p>      handleTap(e.clientX, e.clientY);</p>
+<p>    });</p>
+<p>    tapBtn.addEventListener(&quot;pointerup&quot;, () =&gt; tapBtn.classList.remove(&quot;pressed&quot;));</p>
+<p>    tapBtn.addEventListener(&quot;pointerleave&quot;, () =&gt; tapBtn.classList.remove(&quot;pressed&quot;));</p>
+<p><br></p>
+<p>    // Regeneración automática de energía</p>
+<p>    setInterval(() =&gt; {</p>
+<p>      if (state.energy &lt; CONFIG.MAX_ENERGY) {</p>
+<p>        state.energy = Math.min(CONFIG.MAX_ENERGY, state.energy + 1);</p>
+<p>        saveState();</p>
+<p>        document.getElementById(&quot;energyText&quot;).textContent = state.energy;</p>
+<p>        document.getElementById(&quot;energyBar&quot;).style.width = `${(state.energy / CONFIG.MAX_ENERGY) * 100}%`;</p>
+<p>      }</p>
+<p>    }, CONFIG.ENERGY_REGEN_MS);</p>
+<p><br></p>
+<p>    // Botón Recargar Energía + Cupo</p>
+<p>    document.getElementById(&quot;rechargeEnergyAdBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      showRewardedAd(() =&gt; {</p>
+<p>        state.energy = CONFIG.MAX_ENERGY;</p>
+<p>        state.dailyMineCap += CONFIG.AD_EXTRA_CAP_BONUS;</p>
+<p>        playTone(760, 0.14, &quot;sine&quot;, 0.08);</p>
+<p>        showToast(`¡Energía al 100% y +${CONFIG.AD_EXTRA_CAP_BONUS} de cupo diario desbloqueado!`, &quot;success&quot;);</p>
+<p>      }, &quot;Recarga de Energía + Cupo Extra&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    // Cofre Misterioso cada 15 min</p>
+<p>    function updateChestTimerUI() {</p>
+<p>      const now = Date.now();</p>
+<p>      const diff = CONFIG.CHEST_COOLDOWN_MS - (now - state.lastChestTime);</p>
+<p>      const btn = document.getElementById(&quot;mysteryChestBtn&quot;);</p>
+<p>      const statusEl = document.getElementById(&quot;chestStatusText&quot;);</p>
+<p><br></p>
+<p>      if (diff &lt;= 0) {</p>
+<p>        btn.disabled = false;</p>
+<p>        statusEl.textContent = &quot;Disponible (Ad)&quot;;</p>
+<p>      } else {</p>
+<p>        btn.disabled = true;</p>
+<p>        const mins = Math.floor(diff / 60000);</p>
+<p>        const secs = Math.floor((diff % 60000) / 1000);</p>
+<p>        statusEl.textContent = `Espera ${String(mins).padStart(2, &quot;0&quot;)}:${String(secs).padStart(2, &quot;0&quot;)}`;</p>
+<p>      }</p>
+<p>    }</p>
+<p>    setInterval(updateChestTimerUI, 1000);</p>
+<p><br></p>
+<p>    document.getElementById(&quot;mysteryChestBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      const now = Date.now();</p>
+<p>      if (now - state.lastChestTime &lt; CONFIG.CHEST_COOLDOWN_MS) return;</p>
+<p><br></p>
+<p>      showRewardedAd(() =&gt; {</p>
+<p>        const reward = Math.floor(150 + Math.random() * 251); // 150 - 400 COINS</p>
+<p>        state.coins += reward;</p>
+<p>        state.lastChestTime = Date.now();</p>
+<p>        playTone(880, 0.18, &quot;sine&quot;, 0.08);</p>
+<p>        showToast(`🧰 ¡Abriste el Cofre Misterioso y ganaste +${reward} COINS!`, &quot;gold&quot;);</p>
+<p>        updateChestTimerUI();</p>
+<p>      }, &quot;Cofre Misterioso (15 min)&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       RULETA DIARIA (CON ANUNCIO)</p>
+<p>       ========================================================================= */</p>
+<p>    const wheelSlices = [</p>
+<p>      { label: &quot;50&quot;, value: 50, color: &quot;#1e293b&quot;, weight: 30 },</p>
+<p>      { label: &quot;100&quot;, value: 100, color: &quot;#0f4c5c&quot;, weight: 28 },</p>
+<p>      { label: &quot;150&quot;, value: 150, color: &quot;#3c096c&quot;, weight: 20 },</p>
+<p>      { label: &quot;250&quot;, value: 250, color: &quot;#007f5f&quot;, weight: 12 },</p>
+<p>      { label: &quot;500&quot;, value: 500, color: &quot;#b5179e&quot;, weight: 7 },</p>
+<p>      { label: &quot;1000&quot;, value: 1000, color: &quot;#d97706&quot;, weight: 3 }</p>
+<p>    ];</p>
+<p><br></p>
+<p>    let wheelRotation = 0;</p>
+<p>    let isSpinning = false;</p>
+<p><br></p>
+<p>    function drawWheel() {</p>
+<p>      const canvas = document.getElementById(&quot;wheelCanvas&quot;);</p>
+<p>      const ctx = canvas.getContext(&quot;2d&quot;);</p>
+<p>      const cx = canvas.width / 2;</p>
+<p>      const cy = canvas.height / 2;</p>
+<p>      const radius = cx - 4;</p>
+<p>      const sliceAngle = (2 * Math.PI) / wheelSlices.length;</p>
+<p><br></p>
+<p>      ctx.clearRect(0, 0, canvas.width, canvas.height);</p>
+<p><br></p>
+<p>      wheelSlices.forEach((slice, i) =&gt; {</p>
+<p>        const start = i * sliceAngle - Math.PI / 2;</p>
+<p>        const end = start + sliceAngle;</p>
+<p><br></p>
+<p>        ctx.beginPath();</p>
+<p>        ctx.moveTo(cx, cy);</p>
+<p>        ctx.arc(cx, cy, radius, start, end);</p>
+<p>        ctx.closePath();</p>
+<p>        ctx.fillStyle = slice.color;</p>
+<p>        ctx.fill();</p>
+<p>        ctx.strokeStyle = &quot;#00f0ff&quot;;</p>
+<p>        ctx.lineWidth = 1.5;</p>
+<p>        ctx.stroke();</p>
+<p><br></p>
+<p>        ctx.save();</p>
+<p>        ctx.translate(cx, cy);</p>
+<p>        ctx.rotate(start + sliceAngle / 2);</p>
+<p>        ctx.textAlign = &quot;right&quot;;</p>
+<p>        ctx.fillStyle = &quot;#ffffff&quot;;</p>
+<p>        ctx.font = &quot;bold 14px sans-serif&quot;;</p>
+<p>        ctx.fillText(slice.label, radius - 14, 5);</p>
+<p>        ctx.restore();</p>
+<p>      });</p>
+<p>    }</p>
+<p><br></p>
+<p>    function pickWeightedSliceIndex() {</p>
+<p>      const total = wheelSlices.reduce((acc, s) =&gt; acc + s.weight, 0);</p>
+<p>      let r = Math.random() * total;</p>
+<p>      for (let i = 0; i &lt; wheelSlices.length; i++) {</p>
+<p>        r -= wheelSlices[i].weight;</p>
+<p>        if (r &lt;= 0) return i;</p>
+<p>      }</p>
+<p>      return 0;</p>
+<p>    }</p>
+<p><br></p>
+<p>    document.getElementById(&quot;openWheelBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      drawWheel();</p>
+<p>      document.getElementById(&quot;wheelModal&quot;).classList.add(&quot;show&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;closeWheelBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      if (!isSpinning) document.getElementById(&quot;wheelModal&quot;).classList.remove(&quot;show&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;spinWheelAdBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      checkDailyReset();</p>
+<p>      if (isSpinning) return;</p>
+<p>      if (state.wheelSpinsToday &gt;= CONFIG.DAILY_WHEEL_MAX_SPINS) {</p>
+<p>        showToast(&quot;Ya usaste tus 3 giros de hoy. ¡Vuelve mañana!&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      showRewardedAd(() =&gt; {</p>
+<p>        isSpinning = true;</p>
+<p>        state.wheelSpinsToday += 1;</p>
+<p>        saveState();</p>
+<p><br></p>
+<p>        const winIdx = pickWeightedSliceIndex();</p>
+<p>        const sliceDeg = 360 / wheelSlices.length;</p>
+<p>        // El puntero está arriba (0 deg en nuestra proyección inicial -PI/2)</p>
+<p>        const targetOffset = 360 - (winIdx * sliceDeg + sliceDeg / 2);</p>
+<p>        const extraSpins = 360 * 5;</p>
+<p>        const currentMod = wheelRotation % 360;</p>
+<p>        wheelRotation += extraSpins + (targetOffset - currentMod + 360) % 360;</p>
+<p><br></p>
+<p>        const wheelCanvas = document.getElementById(&quot;wheelCanvas&quot;);</p>
+<p>        wheelCanvas.style.transform = `rotate(${wheelRotation}deg)`;</p>
+<p><br></p>
+<p>        setTimeout(() =&gt; {</p>
+<p>          const prize = wheelSlices[winIdx].value;</p>
+<p>          state.coins += prize;</p>
+<p>          saveState();</p>
+<p>          renderAll();</p>
+<p>          isSpinning = false;</p>
+<p>          haptic(&quot;success&quot;);</p>
+<p>          playTone(920, 0.22, &quot;sine&quot;, 0.08);</p>
+<p>          showToast(`🎡 ¡La ruleta cayó en +${prize} COINS!`, &quot;gold&quot;);</p>
+<p>        }, 3900);</p>
+<p>      }, &quot;Giro de Ruleta Diaria&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       MODO 2: MINI-JUEGO &quot;COHETE MULTIPLICADOR&quot; (CRASH)</p>
+<p>       ========================================================================= */</p>
+<p>    const rocketCanvas = document.getElementById(&quot;rocketCanvas&quot;);</p>
+<p>    const rCtx = rocketCanvas.getContext(&quot;2d&quot;);</p>
+<p><br></p>
+<p>    const crash = {</p>
+<p>      status: &quot;idle&quot;, // idle | flying | crashed | cashed_out</p>
+<p>      bet: 0,</p>
+<p>      multiplier: 1.0,</p>
+<p>      crashPoint: 1.0,</p>
+<p>      startTime: 0,</p>
+<p>      rafId: null,</p>
+<p>      lastNetProfit: 0,</p>
+<p>      canDouble: false,</p>
+<p>      stars: Array.from({ length: 42 }, () =&gt; ({</p>
+<p>        x: Math.random(),</p>
+<p>        y: Math.random(),</p>
+<p>        r: 0.7 + Math.random() * 1.6,</p>
+<p>        speed: 0.15 + Math.random() * 0.45</p>
+<p>      })),</p>
+<p>      particles: []</p>
+<p>    };</p>
+<p><br></p>
+<p>    function resizeRocketCanvas() {</p>
+<p>      const rect = rocketCanvas.parentElement.getBoundingClientRect();</p>
+<p>      const dpr = window.devicePixelRatio || 1;</p>
+<p>      rocketCanvas.width = rect.width * dpr;</p>
+<p>      rocketCanvas.height = rect.height * dpr;</p>
+<p>      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);</p>
+<p>      drawCrashScene();</p>
+<p>    }</p>
+<p><br></p>
+<p>    function generateCrashPoint() {</p>
+<p>      // Ventaja sostenible de la casa (~5%) para mantener economía estable</p>
+<p>      if (Math.random() &lt; 0.05) return 1.0;</p>
+<p>      const r = Math.random();</p>
+<p>      const point = 0.95 / (1 - r);</p>
+<p>      return Math.min(50, Math.max(1.02, Math.floor(point * 100) / 100));</p>
+<p>    }</p>
+<p><br></p>
+<p>    function renderCrashHistory() {</p>
+<p>      const strip = document.getElementById(&quot;crashHistoryStrip&quot;);</p>
+<p>      strip.innerHTML = &quot;&quot;;</p>
+<p>      state.crashHistory.slice(0, 10).forEach((val) =&gt; {</p>
+<p>        const pill = document.createElement(&quot;span&quot;);</p>
+<p>        const cls = val &lt; 1.5 ? &quot;low&quot; : val &gt;= 4.0 ? &quot;high&quot; : &quot;mid&quot;;</p>
+<p>        pill.className = `crash-pill ${cls}`;</p>
+<p>        pill.textContent = `${val.toFixed(2)}x`;</p>
+<p>        strip.appendChild(pill);</p>
+<p>      });</p>
+<p>    }</p>
+<p><br></p>
+<p>    function updateCrashUI() {</p>
+<p>      const multEl = document.getElementById(&quot;crashMultiplierText&quot;);</p>
+<p>      const statusEl = document.getElementById(&quot;crashStatusText&quot;);</p>
+<p>      const btn = document.getElementById(&quot;crashActionBtn&quot;);</p>
+<p>      const doubleBox = document.getElementById(&quot;doubleWinContainer&quot;);</p>
+<p>      const doubleAmtEl = document.getElementById(&quot;doubleWinAmount&quot;);</p>
+<p><br></p>
+<p>      multEl.textContent = `${crash.multiplier.toFixed(2)}x`;</p>
+<p><br></p>
+<p>      if (crash.status === &quot;flying&quot;) {</p>
+<p>        const potential = Math.floor(crash.bet * crash.multiplier);</p>
+<p>        multEl.style.color = &quot;var(--green)&quot;;</p>
+<p>        statusEl.textContent = `En vuelo • Ganancia actual: ${formatCoins(potential)} COINS`;</p>
+<p>        btn.className = &quot;btn btn-green&quot;;</p>
+<p>        btn.textContent = `💰 RETIRAR GANANCIA (${formatCoins(potential)} COINS)`;</p>
+<p>        doubleBox.classList.add(&quot;hidden&quot;);</p>
+<p>      } else if (crash.status === &quot;crashed&quot;) {</p>
+<p>        multEl.style.color = &quot;var(--red)&quot;;</p>
+<p>        statusEl.textContent = `💥 ¡Explotó en ${crash.crashPoint.toFixed(2)}x!`;</p>
+<p>        btn.className = &quot;btn btn-primary&quot;;</p>
+<p>        btn.textContent = &quot;🚀 VOLVER A DESPEGAR&quot;;</p>
+<p>      } else if (crash.status === &quot;cashed_out&quot;) {</p>
+<p>        multEl.style.color = &quot;var(--gold)&quot;;</p>
+<p>        statusEl.textContent = `✅ ¡Retiraste a tiempo en ${crash.multiplier.toFixed(2)}x!`;</p>
+<p>        btn.className = &quot;btn btn-primary&quot;;</p>
+<p>        btn.textContent = &quot;🚀 DESPEGAR COHETE&quot;;</p>
+<p>      } else {</p>
+<p>        multEl.style.color = &quot;var(--cyan)&quot;;</p>
+<p>        statusEl.textContent = &quot;Listo para despegar&quot;;</p>
+<p>        btn.className = &quot;btn btn-primary&quot;;</p>
+<p>        btn.textContent = &quot;🚀 DESPEGAR COHETE&quot;;</p>
+<p>      }</p>
+<p><br></p>
+<p>      if (crash.canDouble &amp;&amp; crash.lastNetProfit &gt; 0) {</p>
+<p>        doubleAmtEl.textContent = formatCoins(crash.lastNetProfit);</p>
+<p>        doubleBox.classList.remove(&quot;hidden&quot;);</p>
+<p>      } else {</p>
+<p>        doubleBox.classList.add(&quot;hidden&quot;);</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    function drawCrashScene() {</p>
+<p>      const w = rocketCanvas.clientWidth || 340;</p>
+<p>      const h = rocketCanvas.clientHeight || 225;</p>
+<p>      rCtx.clearRect(0, 0, w, h);</p>
+<p><br></p>
+<p>      // Estrellas de fondo</p>
+<p>      crash.stars.forEach((s) =&gt; {</p>
+<p>        if (crash.status === &quot;flying&quot;) {</p>
+<p>          s.x -= s.speed * 0.008;</p>
+<p>          s.y += s.speed * 0.005;</p>
+<p>          if (s.x &lt; 0) s.x = 1;</p>
+<p>          if (s.y &gt; 1) s.y = 0;</p>
+<p>        }</p>
+<p>        rCtx.fillStyle = &quot;rgba(255, 255, 255, 0.55)&quot;;</p>
+<p>        rCtx.beginPath();</p>
+<p>        rCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);</p>
+<p>        rCtx.fill();</p>
+<p>      });</p>
+<p><br></p>
+<p>      // Cuadrícula sutil</p>
+<p>      rCtx.strokeStyle = &quot;rgba(0, 240, 255, 0.07)&quot;;</p>
+<p>      rCtx.lineWidth = 1;</p>
+<p>      for (let gx = 40; gx &lt; w; gx += 55) {</p>
+<p>        rCtx.beginPath(); rCtx.moveTo(gx, 0); rCtx.lineTo(gx, h); rCtx.stroke();</p>
+<p>      }</p>
+<p>      for (let gy = 40; gy &lt; h; gy += 45) {</p>
+<p>        rCtx.beginPath(); rCtx.moveTo(0, gy); rCtx.lineTo(w, gy); rCtx.stroke();</p>
+<p>      }</p>
+<p><br></p>
+<p>      // Calcular posición del cohete según multiplicador</p>
+<p>      const progress = Math.min(1, Math.log(crash.multiplier) / Math.log(8));</p>
+<p>      const startX = 26;</p>
+<p>      const startY = h - 26;</p>
+<p>      const rx = startX + progress * (w - 86);</p>
+<p>      const ry = startY - Math.pow(progress, 0.88) * (h - 70);</p>
+<p><br></p>
+<p>      // Curva de trayectoria</p>
+<p>      if (crash.status === &quot;flying&quot; || crash.status === &quot;crashed&quot; || crash.status === &quot;cashed_out&quot;) {</p>
+<p>        rCtx.beginPath();</p>
+<p>        rCtx.moveTo(startX, startY);</p>
+<p>        rCtx.quadraticCurveTo(startX + (rx - startX) * 0.55, startY, rx, ry);</p>
+<p>        rCtx.strokeStyle = crash.status === &quot;crashed&quot; ? &quot;#ff3b5c&quot; : &quot;#00f0ff&quot;;</p>
+<p>        rCtx.lineWidth = 3.5;</p>
+<p>        rCtx.stroke();</p>
+<p>      }</p>
+<p><br></p>
+<p>      // Partículas de propulsión o explosión</p>
+<p>      for (let i = crash.particles.length - 1; i &gt;= 0; i--) {</p>
+<p>        const p = crash.particles[i];</p>
+<p>        p.x += p.vx;</p>
+<p>        p.y += p.vy;</p>
+<p>        p.life -= 0.035;</p>
+<p>        if (p.life &lt;= 0) {</p>
+<p>          crash.particles.splice(i, 1);</p>
+<p>          continue;</p>
+<p>        }</p>
+<p>        rCtx.globalAlpha = p.life;</p>
+<p>        rCtx.fillStyle = p.color;</p>
+<p>        rCtx.beginPath();</p>
+<p>        rCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);</p>
+<p>        rCtx.fill();</p>
+<p>        rCtx.globalAlpha = 1;</p>
+<p>      }</p>
+<p><br></p>
+<p>      // Dibujar cohete o explosión</p>
+<p>      if (crash.status === &quot;crashed&quot;) {</p>
+<p>        rCtx.font = &quot;34px sans-serif&quot;;</p>
+<p>        rCtx.textAlign = &quot;center&quot;;</p>
+<p>        rCtx.textBaseline = &quot;middle&quot;;</p>
+<p>        rCtx.fillText(&quot;💥&quot;, rx, ry);</p>
+<p>      } else {</p>
+<p>        if (crash.status === &quot;flying&quot;) {</p>
+<p>          crash.particles.push({</p>
+<p>            x: rx - 10,</p>
+<p>            y: ry + 8,</p>
+<p>            vx: -1.8 - Math.random() * 1.5,</p>
+<p>            vy: 1.0 + Math.random() * 1.2,</p>
+<p>            size: 2.5 + Math.random() * 2.5,</p>
+<p>            color: Math.random() &gt; 0.4 ? &quot;#ffd166&quot; : &quot;#ff3b5c&quot;,</p>
+<p>            life: 1</p>
+<p>          });</p>
+<p>        }</p>
+<p>        rCtx.save();</p>
+<p>        rCtx.translate(rx, ry);</p>
+<p>        rCtx.rotate(crash.status === &quot;flying&quot; ? 0.12 : 0);</p>
+<p>        rCtx.font = &quot;30px sans-serif&quot;;</p>
+<p>        rCtx.textAlign = &quot;center&quot;;</p>
+<p>        rCtx.textBaseline = &quot;middle&quot;;</p>
+<p>        rCtx.fillText(&quot;🚀&quot;, 0, 0);</p>
+<p>        rCtx.restore();</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    function crashLoop() {</p>
+<p>      if (crash.status !== &quot;flying&quot;) return;</p>
+<p><br></p>
+<p>      const elapsedSec = (Date.now() - crash.startTime) / 1000;</p>
+<p>      // Crecimiento exponencial suave: x1.00 -&gt; x1.10 -&gt; x1.50 -&gt; x2.00...</p>
+<p>      crash.multiplier = Math.pow(Math.E, 0.085 * elapsedSec);</p>
+<p><br></p>
+<p>      if (crash.multiplier &gt;= crash.crashPoint) {</p>
+<p>        crash.multiplier = crash.crashPoint;</p>
+<p>        crash.status = &quot;crashed&quot;;</p>
+<p>        state.crashHistory.unshift(crash.crashPoint);</p>
+<p>        state.crashHistory = state.crashHistory.slice(0, 10);</p>
+<p>        saveState();</p>
+<p><br></p>
+<p>        // Chispas de explosión</p>
+<p>        for (let i = 0; i &lt; 20; i++) {</p>
+<p>          const angle = Math.random() * Math.PI * 2;</p>
+<p>          const spd = 1 + Math.random() * 3.5;</p>
+<p>          crash.particles.push({</p>
+<p>            x: (rocketCanvas.clientWidth || 300) * 0.5,</p>
+<p>            y: (rocketCanvas.clientHeight || 200) * 0.5,</p>
+<p>            vx: Math.cos(angle) * spd,</p>
+<p>            vy: Math.sin(angle) * spd,</p>
+<p>            size: 3 + Math.random() * 3,</p>
+<p>            color: &quot;#ff3b5c&quot;,</p>
+<p>            life: 1</p>
+<p>          });</p>
+<p>        }</p>
+<p><br></p>
+<p>        haptic(&quot;error&quot;);</p>
+<p>        playTone(130, 0.28, &quot;sawtooth&quot;, 0.08);</p>
+<p>        showToast(`💥 ¡El cohete explotó en ${crash.crashPoint.toFixed(2)}x!`, &quot;error&quot;);</p>
+<p>        renderAll();</p>
+<p>        updateCrashUI();</p>
+<p>        drawCrashScene();</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      updateCrashUI();</p>
+<p>      drawCrashScene();</p>
+<p>      crash.rafId = requestAnimationFrame(crashLoop);</p>
+<p>    }</p>
+<p><br></p>
+<p>    document.getElementById(&quot;crashActionBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      if (crash.status === &quot;flying&quot;) {</p>
+<p>        // RETIRAR GANANCIA</p>
+<p>        cancelAnimationFrame(crash.rafId);</p>
+<p>        const payout = Math.floor(crash.bet * crash.multiplier);</p>
+<p>        const netProfit = Math.max(0, payout - crash.bet);</p>
+<p><br></p>
+<p>        state.coins += payout;</p>
+<p>        state.crashHistory.unshift(Number(crash.multiplier.toFixed(2)));</p>
+<p>        state.crashHistory = state.crashHistory.slice(0, 10);</p>
+<p>        saveState();</p>
+<p><br></p>
+<p>        crash.status = &quot;cashed_out&quot;;</p>
+<p>        crash.lastNetProfit = netProfit;</p>
+<p>        crash.canDouble = netProfit &gt; 0;</p>
+<p><br></p>
+<p>        haptic(&quot;success&quot;);</p>
+<p>        playTone(820, 0.18, &quot;sine&quot;, 0.08);</p>
+<p>        showToast(`🚀 ¡Retiraste ${formatCoins(payout)} COINS (${crash.multiplier.toFixed(2)}x)!`, &quot;success&quot;);</p>
+<p>        renderAll();</p>
+<p>        updateCrashUI();</p>
+<p>        drawCrashScene();</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      // INICIAR NUEVA RONDA</p>
+<p>      const betInput = document.getElementById(&quot;betAmountInput&quot;);</p>
+<p>      const bet = Math.floor(Number(betInput.value));</p>
+<p><br></p>
+<p>      if (!bet || bet &lt; 10) {</p>
+<p>        showToast(&quot;La apuesta mínima es de 10 COINS.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p>      if (bet &gt; state.coins) {</p>
+<p>        showToast(&quot;Saldo insuficiente para esa apuesta.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      state.coins -= bet;</p>
+<p>      saveState();</p>
+<p>      renderAll();</p>
+<p><br></p>
+<p>      crash.bet = bet;</p>
+<p>      crash.multiplier = 1.0;</p>
+<p>      crash.crashPoint = generateCrashPoint();</p>
+<p>      crash.startTime = Date.now();</p>
+<p>      crash.status = &quot;flying&quot;;</p>
+<p>      crash.canDouble = false;</p>
+<p>      crash.lastNetProfit = 0;</p>
+<p><br></p>
+<p>      haptic(&quot;medium&quot;);</p>
+<p>      playTone(320, 0.14, &quot;triangle&quot;, 0.07);</p>
+<p>      updateCrashUI();</p>
+<p>      crash.rafId = requestAnimationFrame(crashLoop);</p>
+<p>    });</p>
+<p><br></p>
+<p>    // Duplicar Premio del Cohete (sobre ganancia neta)</p>
+<p>    document.getElementById(&quot;doubleWinAdBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      if (!crash.canDouble || crash.lastNetProfit &lt;= 0) return;</p>
+<p>      const bonus = crash.lastNetProfit;</p>
+<p>      showRewardedAd(() =&gt; {</p>
+<p>        state.coins += bonus;</p>
+<p>        crash.canDouble = false;</p>
+<p>        crash.lastNetProfit = 0;</p>
+<p>        playTone(950, 0.2, &quot;sine&quot;, 0.08);</p>
+<p>        showToast(`🔥 ¡Ganancia duplicada! +${formatCoins(bonus)} COINS extra acreditados.`, &quot;gold&quot;);</p>
+<p>        updateCrashUI();</p>
+<p>      }, &quot;Duplicar Ganancia del Cohete&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    // Botones rápidos de apuesta</p>
+<p>    document.querySelectorAll(&quot;.chip-btn&quot;).forEach((btn) =&gt; {</p>
+<p>      btn.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>        if (crash.status === &quot;flying&quot;) return;</p>
+<p>        const val = btn.dataset.bet;</p>
+<p>        const input = document.getElementById(&quot;betAmountInput&quot;);</p>
+<p>        if (val === &quot;half&quot;) {</p>
+<p>          input.value = Math.max(10, Math.floor(state.coins / 2));</p>
+<p>        } else if (val === &quot;max&quot;) {</p>
+<p>          input.value = Math.max(10, Math.floor(state.coins));</p>
+<p>        } else {</p>
+<p>          input.value = val;</p>
+<p>        }</p>
+<p>      });</p>
+<p>    });</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       REFERIDOS</p>
+<p>       ========================================================================= */</p>
+<p>    document.getElementById(&quot;copyRefBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      const link = document.getElementById(&quot;referralLinkText&quot;).textContent;</p>
+<p>      copyText(link, &quot;Enlace de referido&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;shareRefTgBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      const link = document.getElementById(&quot;referralLinkText&quot;).textContent;</p>
+<p>      const msg = encodeURIComponent(&quot;🚀 ¡Únete a CryptoMiner Tap &amp; Crash! Mina COINS gratis, lanza el cohete y retira USDT.&quot;);</p>
+<p>      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&amp;text=${msg}`;</p>
+<p>      if (tg &amp;&amp; tg.openTelegramLink) {</p>
+<p>        tg.openTelegramLink(shareUrl);</p>
+<p>      } else {</p>
+<p>        window.open(shareUrl, &quot;_blank&quot;);</p>
+<p>      }</p>
+<p>    });</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       BILLETERA: DEPÓSITOS, RETIROS E HISTORIAL</p>
+<p>       ========================================================================= */</p>
+<p>    document.querySelectorAll(&quot;.sub-tab-btn&quot;).forEach((btn) =&gt; {</p>
+<p>      btn.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>        document.querySelectorAll(&quot;.sub-tab-btn&quot;).forEach((b) =&gt; b.classList.remove(&quot;active&quot;));</p>
+<p>        btn.classList.add(&quot;active&quot;);</p>
+<p>        const target = btn.dataset.wtab;</p>
+<p>        document.getElementById(&quot;wallet-deposit-panel&quot;).classList.toggle(&quot;hidden&quot;, target !== &quot;deposit&quot;);</p>
+<p>        document.getElementById(&quot;wallet-withdraw-panel&quot;).classList.toggle(&quot;hidden&quot;, target !== &quot;withdraw&quot;);</p>
+<p>      });</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;copyBep20Btn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      copyText(CONFIG.DEPOSIT_BEP20_ADDRESS, &quot;Dirección BEP20&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;copyBinancePayBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      copyText(CONFIG.DEPOSIT_BINANCE_PAY_ID, &quot;ID de Binance Pay&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    // Formulario de Depósito</p>
+<p>    document.getElementById(&quot;depositForm&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {</p>
+<p>      e.preventDefault();</p>
+<p>      const method = document.getElementById(&quot;depMethod&quot;).value;</p>
+<p>      const usdtAmount = parseFloat(document.getElementById(&quot;depAmountUsdt&quot;).value);</p>
+<p>      const txId = document.getElementById(&quot;depTxId&quot;).value.trim();</p>
+<p><br></p>
+<p>      if (!usdtAmount || usdtAmount &lt; 0.5) {</p>
+<p>        showToast(&quot;El monto mínimo de depósito es $0.50 USDT.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p>      if (txId.length &lt; 5) {</p>
+<p>        showToast(&quot;Ingresa un TXID o ID de Orden válido.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      const expectedCoins = Math.floor(usdtAmount * CONFIG.COINS_PER_USDT);</p>
+<p>      state.transactions.unshift({</p>
+<p>        id: &quot;DEP-&quot; + Date.now().toString().slice(-6),</p>
+<p>        type: &quot;Depósito&quot;,</p>
+<p>        method,</p>
+<p>        coins: expectedCoins,</p>
+<p>        usdt: usdtAmount.toFixed(2),</p>
+<p>        ref: txId,</p>
+<p>        status: &quot;Pendiente&quot;,</p>
+<p>        date: new Date().toLocaleString(&quot;es-ES&quot;)</p>
+<p>      });</p>
+<p><br></p>
+<p>      saveState();</p>
+<p>      renderAll();</p>
+<p>      e.target.reset();</p>
+<p>      haptic(&quot;success&quot;);</p>
+<p>      showToast(`Solicitud de depósito ($${usdtAmount.toFixed(2)} USDT) enviada para verificación.`, &quot;success&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    // Formulario de Retiro</p>
+<p>    document.getElementById(&quot;withdrawForm&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {</p>
+<p>      e.preventDefault();</p>
+<p>      const method = document.getElementById(&quot;wdMethod&quot;).value;</p>
+<p>      const address = document.getElementById(&quot;wdAddress&quot;).value.trim();</p>
+<p>      const coinsAmount = Math.floor(Number(document.getElementById(&quot;wdCoins&quot;).value));</p>
+<p><br></p>
+<p>      if (state.adsWatched &lt; CONFIG.MIN_ADS_FOR_WITHDRAW) {</p>
+<p>        showToast(`Debes ver al menos ${CONFIG.MIN_ADS_FOR_WITHDRAW} anuncios para retirar (llevas ${state.adsWatched}).`, &quot;error&quot;);</p>
+<p>        haptic(&quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      if (!coinsAmount || coinsAmount &lt; CONFIG.MIN_WITHDRAW_COINS) {</p>
+<p>        showToast(`El mínimo de retiro es ${formatCoins(CONFIG.MIN_WITHDRAW_COINS)} COINS ($2.00 USDT).`, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      if (coinsAmount &gt; state.coins) {</p>
+<p>        showToast(&quot;No tienes suficientes COINS en tu saldo.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      if (address.length &lt; 6) {</p>
+<p>        showToast(&quot;Ingresa una dirección BEP20 o ID de Binance Pay válido.&quot;, &quot;error&quot;);</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      // Descontar saldo al solicitar retiro</p>
+<p>      state.coins -= coinsAmount;</p>
+<p>      state.transactions.unshift({</p>
+<p>        id: &quot;WD-&quot; + Date.now().toString().slice(-6),</p>
+<p>        type: &quot;Retiro&quot;,</p>
+<p>        method,</p>
+<p>        coins: coinsAmount,</p>
+<p>        usdt: coinsToUsdt(coinsAmount),</p>
+<p>        ref: address,</p>
+<p>        status: &quot;Pendiente&quot;,</p>
+<p>        date: new Date().toLocaleString(&quot;es-ES&quot;)</p>
+<p>      });</p>
+<p><br></p>
+<p>      saveState();</p>
+<p>      renderAll();</p>
+<p>      e.target.reset();</p>
+<p>      haptic(&quot;success&quot;);</p>
+<p>      playTone(740, 0.2, &quot;sine&quot;, 0.08);</p>
+<p>      showToast(`✅ Retiro de ${formatCoins(coinsAmount)} COINS solicitado. Estado: Pendiente.`, &quot;success&quot;);</p>
+<p>    });</p>
+<p><br></p>
+<p>    function renderTransactions() {</p>
+<p>      const list = document.getElementById(&quot;txHistoryList&quot;);</p>
+<p>      if (!state.transactions || state.transactions.length === 0) {</p>
+<p>        list.innerHTML = &#39;&lt;p class=&quot;text-muted&quot;&gt;Aún no hay movimientos registrados.&lt;/p&gt;&#39;;</p>
+<p>        return;</p>
+<p>      }</p>
+<p><br></p>
+<p>      list.innerHTML = &quot;&quot;;</p>
+<p>      state.transactions.forEach((tx) =&gt; {</p>
+<p>        const item = document.createElement(&quot;div&quot;);</p>
+<p>        item.className = &quot;tx-item&quot;;</p>
+<p><br></p>
+<p>        const badgeClass = tx.status === &quot;Aprobado&quot; ? &quot;badge-green&quot; : &quot;badge-gold&quot;;</p>
+<p>        const sign = tx.type === &quot;Retiro&quot; ? &quot;-&quot; : &quot;+&quot;;</p>
+<p>        const color = tx.type === &quot;Retiro&quot; ? &quot;var(--red)&quot; : &quot;var(--green)&quot;;</p>
+<p><br></p>
+<p>        item.innerHTML = `</p>
+<p>          &lt;div&gt;</p>
+<p>            &lt;div class=&quot;tx-title&quot;&gt;${tx.type} • ${tx.method}&lt;/div&gt;</p>
+<p>            &lt;div class=&quot;tx-sub&quot;&gt;${tx.date} • Ref: ${tx.ref}&lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>          &lt;div style=&quot;text-align: right; flex-shrink: 0;&quot;&gt;</p>
+<p>            &lt;div style=&quot;font-weight: 800; font-size: 0.86rem; color: ${color};&quot;&gt;</p>
+<p>              ${sign}${formatCoins(tx.coins)} COINS</p>
+<p>            &lt;/div&gt;</p>
+<p>            &lt;div style=&quot;margin-top: 3px;&quot;&gt;</p>
+<p>              &lt;span class=&quot;badge ${badgeClass}&quot;&gt;${tx.status}&lt;/span&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>          &lt;/div&gt;</p>
+<p>        `;</p>
+<p>        list.appendChild(item);</p>
+<p>      });</p>
+<p>    }</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       NAVEGACIÓN DE PESTAÑAS Y EVENTOS GLOBALES</p>
+<p>       ========================================================================= */</p>
+<p>    document.querySelectorAll(&quot;.nav-btn&quot;).forEach((btn) =&gt; {</p>
+<p>      btn.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>        const target = btn.dataset.tab;</p>
+<p>        document.querySelectorAll(&quot;.nav-btn&quot;).forEach((b) =&gt; b.classList.remove(&quot;active&quot;));</p>
+<p>        btn.classList.add(&quot;active&quot;);</p>
+<p><br></p>
+<p>        document.querySelectorAll(&quot;.tab-view&quot;).forEach((view) =&gt; view.classList.remove(&quot;active&quot;));</p>
+<p>        document.getElementById(`tab-${target}`).classList.add(&quot;active&quot;);</p>
+<p><br></p>
+<p>        if (target === &quot;crash&quot;) {</p>
+<p>          setTimeout(resizeRocketCanvas, 30);</p>
+<p>        }</p>
+<p>        haptic(&quot;light&quot;);</p>
+<p>      });</p>
+<p>    });</p>
+<p><br></p>
+<p>    document.getElementById(&quot;soundToggleBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      state.soundEnabled = !state.soundEnabled;</p>
+<p>      saveState();</p>
+<p>      renderAll();</p>
+<p>    });</p>
+<p><br></p>
+<p>    window.addEventListener(&quot;resize&quot;, () =&gt; {</p>
+<p>      if (document.getElementById(&quot;tab-crash&quot;).classList.contains(&quot;active&quot;)) {</p>
+<p>        resizeRocketCanvas();</p>
+<p>      }</p>
+<p>    });</p>
+<p><br></p>
+<p>    /* =========================================================================</p>
+<p>       ARRANQUE DE LA APLICACIÓN</p>
+<p>       ========================================================================= */</p>
+<p>    (function bootstrap() {</p>
+<p>      const tgInfo = initTelegram();</p>
+<p>      loadState(tgInfo);</p>
+<p>      renderAll();</p>
+<p>      updateChestTimerUI();</p>
+<p>      resizeRocketCanvas();</p>
+<p>      updateCrashUI();</p>
+<p>    })();</p>
+<p>  &lt;/script&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+</body>
+</html>
